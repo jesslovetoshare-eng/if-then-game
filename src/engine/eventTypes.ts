@@ -72,4 +72,6 @@ export interface EventDef {
   choices: ChoiceDef[];
   followUps?: string[];
   forcedOnly?: boolean; // 只能由其他事件或角色決策觸發
+  /** 開場事件：只會在人生的第一個時刻出現 */
+  opening?: boolean;
 }

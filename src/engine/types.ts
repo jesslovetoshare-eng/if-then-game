@@ -208,6 +208,8 @@ export interface PlayerSetup {
 }
 
 export interface Player {
+  /** 玩家的名字（舊存檔可能沒有） */
+  name?: string;
   gender: Gender;
   pref: Pref;
   startAge: number;

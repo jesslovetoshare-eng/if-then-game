@@ -5,6 +5,11 @@ import { ACTIVE, STAGE_LABEL, npcClue } from '../engine/relationship';
 import { EDU_LABEL } from '../engine/character';
 import type { WorldState } from '../engine/types';
 import type { Prefs } from './storage';
+import type { Scene } from '../engine/types';
+import { Avatar, SceneArt } from './SceneArt';
+
+const NUM = ['零', '一', '兩', '三', '四', '五', '六', '七', '八', '九', '十'];
+const yearsLabel = (d: number) => (d < 1 ? '' : d <= 10 ? `${NUM[d]}年後` : `${d} 年後`);
 
 type Sheet = null | 'people' | 'path' | 'menu';
 
@@ -37,7 +42,9 @@ export function Play({
 
   useEffect(() => setCwOpen(false), [sc?.eventId, st.turn]);
 
+  const [shown, setShown] = useState<{ sc: Scene; prevAge: number | null } | null>(null);
   const pick = (i: number) => {
+    if (sc) setShown({ sc, prevAge: st.log.length ? st.log[st.log.length - 1].age : null });
     const r = onChoose(i);
     setRes(r);
     force((x) => x + 1);
@@ -49,6 +56,31 @@ export function Play({
   };
 
   const lastLog = st.log[st.log.length - 1];
+  const head = (scene: Scene, prevAge: number | null, age: number) => {
+    const n = scene.npcId ? st.npcs.find((x) => x.id === scene.npcId) : undefined;
+    const rel = n ? st.rels[n.id] : undefined;
+    const jump = prevAge === null ? '故事從這裡開始' : yearsLabel(Math.floor(age) - Math.floor(prevAge));
+    return (
+      <>
+        <SceneArt seed={`${st.seeds.fate}-${scene.eventId}-${Math.floor(age)}`} category={scene.category} eventId={scene.eventId} age={age} />
+        <div className="scenehead">
+          {jump && <div className="jump">{jump}</div>}
+          <span className="cat">{CATEGORY_LABEL[scene.category as Category]}</span>
+          {scene.major && <span className="major">人生岔路</span>}
+          <h2>{scene.title}</h2>
+          {n && (
+            <div className="who">
+              <Avatar name={n.name} size={34} />
+              <div>
+                <b>{n.name}</b>
+                <span>{rel ? STAGE_LABEL[rel.stage] : '第一次見面'}</span>
+              </div>
+            </div>
+          )}
+        </div>
+      </>
+    );
+  };
   const progress = Math.min(100, ((st.player.age - st.player.startAge) / Math.max(1, 85 - st.player.startAge)) * 100);
   const showing = res ? lastLog : null;
 
@@ -72,9 +104,7 @@ export function Play({
       <div className="wrap">
         {showing ? (
           <div className="scene" key={'r' + st.turn}>
-            <span className="cat">{CATEGORY_LABEL[showing.category as Category]}</span>
-            {showing.major && <span className="major">人生岔路</span>}
-            <h2>{showing.title}</h2>
+            {shown ? head(shown.sc, shown.prevAge, showing.age) : <h2>{showing.title}</h2>}
             <div className="narr">{showing.text}</div>
             <div className="result">
               <div className="you">你選擇了：{res!.choiceLabel}</div>
@@ -88,9 +118,7 @@ export function Play({
           </div>
         ) : sc ? (
           <div className="scene" key={'s' + st.turn}>
-            <span className="cat">{CATEGORY_LABEL[sc.category as Category]}</span>
-            {sc.major && <span className="major">人生岔路</span>}
-            <h2>{sc.title}</h2>
+            {head(sc, lastLog ? lastLog.age : null, st.player.age)}
             {sc.cw && !cwOpen ? (
               <div className="cw">
                 <b>內容提醒：</b>這段情節涉及「{sc.cw.join('、')}」。

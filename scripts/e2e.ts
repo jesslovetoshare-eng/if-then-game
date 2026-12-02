@@ -16,6 +16,11 @@ async function playUntilEnd(page: Page, maxSteps = 200, shots = false) {
   let steps = 0;
   while (steps < maxSteps) {
     if (await page.locator('.ending-hero').count()) return steps;
+    const live = page.getByRole('button', { name: '活這一生' });
+    if (await live.count()) {
+      await live.click();
+      continue;
+    }
     const cont = page.getByRole('button', { name: /^(繼續|走到人生的盡頭|回顧這一生)$/ });
     if (await cont.count()) {
       await cont.first().click();
@@ -55,12 +60,18 @@ async function playUntilEnd(page: Page, maxSteps = 200, shots = false) {
   await page.goto(URL);
   await page.waitForTimeout(2800);
   await page.screenshot({ path: `${OUT}/01-title.png` });
-  await page.getByRole('button', { name: /開始一段人生/ }).click();
+  await page.getByRole('button', { name: '開始', exact: true }).click();
+  await page.waitForTimeout(2600);
+  await page.screenshot({ path: `${OUT}/01b-identity.png`, fullPage: true });
+  await page.getByRole('button', { name: '換一個人生' }).click();
+  await page.waitForTimeout(400);
+  await page.getByRole('button', { name: '想用自己的設定？' }).click();
   await page.getByRole('button', { name: /成為自己/ }).click();
   await page.screenshot({ path: `${OUT}/02-setup.png`, fullPage: true });
   await page.getByRole('button', { name: '女性' }).first().click();
   await page.getByRole('button', { name: '開始', exact: true }).click();
-  say('✓ 成為自己模式開局');
+  await page.getByRole('button', { name: '活這一生' }).click();
+  say('✓ 一鍵開始 → 身份揭曉 → 換一個人生 → 自訂設定開局');
 
   // 玩幾步後重新整理，測試存檔
   const choices = page.locator('.choices .btn');
@@ -127,9 +138,10 @@ async function playUntilEnd(page: Page, maxSteps = 200, shots = false) {
   const dp = await desk.newPage();
   dp.on('pageerror', (e) => errors.push('pageerror(desktop): ' + e.message));
   await dp.goto(URL);
-  await dp.getByRole('button', { name: /開始一段人生/ }).click();
-  await dp.getByRole('button', { name: /隨機人生/ }).click();
-  await dp.getByRole('button', { name: '出生' }).click();
+  await dp.getByRole('button', { name: '開始', exact: true }).click();
+  await dp.waitForTimeout(2600);
+  await dp.screenshot({ path: `${OUT}/12b-desktop-identity.png` });
+  await dp.getByRole('button', { name: '活這一生' }).click();
   await dp.screenshot({ path: `${OUT}/12-desktop-scene.png` });
   const s3 = await playUntilEnd(dp, 250);
   await dp.waitForTimeout(1200);

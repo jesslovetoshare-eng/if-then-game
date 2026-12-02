@@ -8,8 +8,10 @@ import { Setup } from './Setup';
 import { Play } from './Play';
 import { Ending } from './Ending';
 import { Compare } from './Compare';
+import { Identity } from './Identity';
+import { SceneArt } from './SceneArt';
 
-type Screen = 'title' | 'setup' | 'play' | 'ending' | 'compare';
+type Screen = 'title' | 'setup' | 'identity' | 'play' | 'ending' | 'compare';
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>('title');
@@ -19,6 +21,7 @@ export default function App() {
   const [prefs, setPrefs] = useState<Prefs>(loadPrefs);
   const [saved, setSaved] = useState(() => loadCurrent());
   const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [rolls, setRolls] = useState(0);
 
   useEffect(() => {
     document.body.classList.toggle('text-l', prefs.textSize === 'l');
@@ -31,7 +34,8 @@ export default function App() {
     setParentId(parent);
     setSt(s);
     saveCurrent(s, keep, parent);
-    setScreen('play');
+    setRolls((x) => x + 1);
+    setScreen('identity');
     window.scrollTo(0, 0);
   };
 
@@ -70,6 +74,20 @@ export default function App() {
           const seeds = seedCode ? parseSeedCode(seedCode) ?? undefined : undefined;
           start(setup, seeds);
         }}
+      />
+    );
+
+  if (screen === 'identity' && st)
+    return (
+      <Identity
+        st={st}
+        rolls={rolls}
+        onAccept={() => {
+          setScreen('play');
+          window.scrollTo(0, 0);
+        }}
+        onReroll={keepNpc ? undefined : () => start(st.setup.mode === 'self' ? st.setup : { mode: 'random' })}
+        onCustom={keepNpc ? undefined : () => setScreen('setup')}
       />
     );
 
@@ -128,59 +146,51 @@ export default function App() {
 
   // 標題畫面
   const archive = loadArchive();
+  const hasSaved = !!(saved?.state && !saved.state.ended);
   return (
-    <div className="app">
+    <div className="app titlescreen">
+      <SceneArt seed="title-night" category="fate" eventId="title" age={30} tall />
       <div className="hero">
         <div className="brand">Jess Innovation Lab · PROJECT 001</div>
-        <ForkMark />
         <h1 className="title">如果，那時候</h1>
         <p className="lede">
-          如果你遇見不同的人，
+          末班車、颱風夜、走錯的包廂。
           <br />
-          做出不同的選擇，說出不同的話，
-          <br />
-          你會走進怎樣的愛情人生？
+          一個瞬間的選擇，會把你帶到哪一種人生？
         </p>
-        <div className="stack" style={{ marginTop: 28 }}>
-          {saved?.state && !saved.state.ended && (
+        <div className="stack" style={{ marginTop: 26 }}>
+          {hasSaved && (
             <button
               className="btn primary"
               onClick={() => {
-                setSt(saved.state);
-                setKeepNpc(saved.keepNpc);
-                setParentId(saved.parentId);
+                setSt(saved!.state);
+                setKeepNpc(saved!.keepNpc);
+                setParentId(saved!.parentId);
                 setScreen('play');
               }}
             >
               繼續上一段人生
-              <small>{Math.floor(saved.state.player.age)} 歲・已經歷 {saved.state.log.length} 個時刻</small>
+              <small>{saved!.state.player.name ? `${saved!.state.player.name}・` : ''}{Math.floor(saved!.state.player.age)} 歲</small>
             </button>
           )}
-          <button className={saved?.state && !saved.state.ended ? 'btn' : 'btn primary'} onClick={() => setScreen('setup')}>
-            開始一段人生
-            <small>成為自己，或隨機活一次</small>
+          <button
+            className={hasSaved ? 'btn' : 'btn primary big'}
+            onClick={() => {
+              setRolls(0);
+              start({ mode: 'random' });
+            }}
+          >
+            {hasSaved ? '開始新的人生' : '開始'}
           </button>
           {archive.length > 0 && (
-            <button className="btn" onClick={() => setScreen('compare')}>
-              平行宇宙的紀錄
-              <small>已保存 {archive.length} 段人生，可以並排比較</small>
+            <button className="btn ghost" onClick={() => setScreen('compare')}>
+              平行宇宙的紀錄（{archive.length}）
             </button>
           )}
         </div>
-        <p className="note" style={{ marginTop: 28 }}>
-          這是一款虛構的人生模擬遊戲，不是心理測驗、真實未來預測或伴侶適配鑑定。遊戲中的所有數值都是模擬參數。進度只存在你自己的瀏覽器裡。
-        </p>
+        <p className="note" style={{ marginTop: 22 }}>虛構的人生模擬，不是心理測驗。進度只存在你的瀏覽器。</p>
       </div>
     </div>
-  );
-}
-
-function ForkMark() {
-  return (
-    <svg className="fork" viewBox="0 0 120 80" aria-hidden="true">
-      <path d="M60 78V48C60 32 40 22 22 4" className="road" />
-      <path d="M60 48C60 32 80 22 98 4" className="thread" />
-    </svg>
   );
 }
 

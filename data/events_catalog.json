@@ -1,5 +1,5 @@
 {
-  "count": 104,
+  "count": 110,
   "events": [
     {
       "event_id": "meet_party",
@@ -4913,6 +4913,294 @@
       "major_crossroad": false,
       "rarity": "rare",
       "research_reference": [],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "op_last_train",
+      "category": "meet",
+      "title": "末班車",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "尚未認識的人",
+      "trigger_probability": {
+        "base_weight": 1
+      },
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "不動。坐過站也沒關係",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "輕拍對方：「欸，我到站了，你呢？」",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "輕輕抽開肩膀，準備下車",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "有（延遲效果或後續事件）",
+      "follow_up_events": [],
+      "cooldown_turns": 99,
+      "once": true,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "rosenfeld2019",
+        "joel2017"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "op_typhoon_noodle",
+      "category": "meet",
+      "title": "颱風夜的最後一碗麵",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "尚未認識的人",
+      "trigger_probability": {
+        "base_weight": 1
+      },
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "「一人一半？店裡還有熱水。」",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "讓給對方：「你吃吧，我家還有餅乾。」",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "手比較快，先拿去結帳",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "有（延遲效果或後續事件）",
+      "follow_up_events": [],
+      "cooldown_turns": 99,
+      "once": true,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "rosenfeld2019",
+        "joel2017"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "op_bouquet",
+      "category": "meet",
+      "title": "捧花",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "尚未認識的人",
+      "trigger_probability": {
+        "base_weight": 1
+      },
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "大方舉起酒杯",
+          "tags": [
+            "express"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "把捧花塞給對方：「祝你幸福。」",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "紅著臉溜去洗手間",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "有（延遲效果或後續事件）",
+      "follow_up_events": [],
+      "cooldown_turns": 99,
+      "once": true,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "rosenfeld2019",
+        "joel2017"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "op_moving_box",
+      "category": "meet",
+      "title": "搬家第一天",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "尚未認識的人",
+      "trigger_probability": {
+        "base_weight": 1
+      },
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "笑著說：「那是我人生最黑暗的時期。」",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "「謝謝你。要不要進來喝杯茶？雖然家裡只有紙箱。」",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "一把搶回照片，說聲謝謝",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "有（延遲效果或後續事件）",
+      "follow_up_events": [],
+      "cooldown_turns": 99,
+      "once": true,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "rosenfeld2019",
+        "joel2017"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "op_wrong_room",
+      "category": "meet",
+      "title": "走錯包廂",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "尚未認識的人",
+      "trigger_probability": {
+        "base_weight": 1
+      },
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "接過麥克風：「那這首我們合唱。」",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "唱一段生日快樂，然後送上祝福",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "「抱歉走錯了！」關上門",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "有（延遲效果或後續事件）",
+      "follow_up_events": [],
+      "cooldown_turns": 99,
+      "once": true,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "rosenfeld2019",
+        "joel2017"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "op_last_taxi",
+      "category": "meet",
+      "title": "最後一台計程車",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "尚未認識的人",
+      "trigger_probability": {
+        "base_weight": 1
+      },
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "「一起坐吧，車錢平分。」",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "「你先吧，你看起來比我更累。」",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "「我先到的。」坐進車裡",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "有（延遲效果或後續事件）",
+      "follow_up_events": [],
+      "cooldown_turns": 99,
+      "once": true,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "rosenfeld2019",
+        "joel2017"
+      ],
       "content_safety_flags": [],
       "skippable_heavy": false
     }

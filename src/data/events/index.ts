@@ -6,8 +6,9 @@ import { FAMILY_EVENTS } from './family';
 import { CONFLICT_EVENTS } from './conflict';
 import { LIFE_EVENTS } from './life';
 import { FATE_EVENTS } from './fate';
+import { OPENING_EVENTS } from './opening';
 
-export const EVENTS: EventDef[] = [...MEET_EVENTS, ...SPARK_EVENTS, ...DAILY_EVENTS, ...FAMILY_EVENTS, ...CONFLICT_EVENTS, ...LIFE_EVENTS, ...FATE_EVENTS];
+export const EVENTS: EventDef[] = [...MEET_EVENTS, ...SPARK_EVENTS, ...DAILY_EVENTS, ...FAMILY_EVENTS, ...CONFLICT_EVENTS, ...LIFE_EVENTS, ...FATE_EVENTS, ...OPENING_EVENTS];
 
 export const EVENT_MAP: Record<string, EventDef> = Object.fromEntries(EVENTS.map((e) => [e.id, e]));
 

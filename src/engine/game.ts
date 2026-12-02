@@ -2,7 +2,7 @@
 // 狀態 = f(seeds, setup, 選擇紀錄)。任何人生都可由這三者完整重播。
 
 import { Rng, clamp, randomSeed } from './rng';
-import { genBackground, genNpc, genPrefs, genTraits, genValues, sampleDeathAge, pron } from './character';
+import { genBackground, genName, genNpc, genPrefs, genTraits, genValues, sampleDeathAge, pron } from './character';
 import { clamp as clampV } from './rng';
 import { ACTIVE, BUDDING, newRel, npcAge, react, noteTags, tickRel } from './relationship';
 import { endRel, force, later } from './actions';
@@ -55,6 +55,8 @@ export function newGame(opts: NewGameOptions): WorldState {
   const bg = genBackground(pr, startAge);
   if (setup.relStatus === 'divorced') bg.maritalHistory = 'divorced';
   const player: Player = {
+    // 名字用獨立的亂數流產生，不影響既有世界代碼的重現
+    name: genName(new Rng((seeds.player ^ 0x5bd1e995) >>> 0)),
     gender,
     pref,
     startAge,
@@ -411,8 +413,12 @@ function pickNext(st: WorldState, rng: Rng): { def: EventDef; c: Ctx } | null {
   }
   // 2. 加權隨機
   const pool: { def: EventDef; c: Ctx; w: number }[] = [];
+  // 開場：人生的第一個時刻，直接把玩家丟進一個有對象、有選擇的瞬間
+  const wantOpening = st.turn === 0 && st.log.length === 0;
+  for (const pass of wantOpening ? [true, false] : [false]) {
   for (const def of EVENTS) {
     if (def.forcedOnly) continue;
+    if (!!def.opening !== pass) continue;
     const mult = situationMult(def, st) * RARITY_W[def.rarity];
     if (mult <= 0) continue;
     for (const c of resolveTargets(st, rng, def)) {
@@ -420,6 +426,8 @@ function pickNext(st: WorldState, rng: Rng): { def: EventDef; c: Ctx } | null {
       const w = eventWeight(def, c) * mult;
       if (w > 0) pool.push({ def, c, w });
     }
+  }
+  if (pool.length) break;
   }
   const chosen = rng.weighted(pool, (x) => x.w);
   return chosen ? { def: chosen.def, c: chosen.c } : null;
@@ -585,6 +593,7 @@ function pacing(st: WorldState, rng: Rng): number {
   const hot = rels.some((r) => (BUDDING.includes(r.stage) && r.p.crush + r.n.crush > 100) || (r.stage === 'dating' && age - (r.datingAge ?? age) < 1));
   if (st.delayed.some((d) => d.kind === 'force' && d.atAge <= age + 0.25)) return 0.25;
   if (hot) return rng.pick([0.5, 0.75, 1]);
+  if (st.turn <= 3) return rng.pick([0.5, 1]); // 開場節奏要快
   if (age < 40) return rng.pick([1.5, 2, 2.5]);
   if (age < 60) return rng.pick([2, 3, 4]);
   return rng.pick([3, 4, 5]);
