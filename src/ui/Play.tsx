@@ -4,7 +4,7 @@ import { CATEGORY_LABEL, type Category } from '../engine/eventTypes';
 import { ACTIVE, STAGE_LABEL, npcClue } from '../engine/relationship';
 import { EDU_LABEL } from '../engine/character';
 import type { WorldState } from '../engine/types';
-import type { Prefs } from './storage';
+import { loadMirror, type Prefs } from './storage';
 import type { Scene } from '../engine/types';
 import { Avatar, SceneArt } from './SceneArt';
 
@@ -110,6 +110,7 @@ export function Play({
               <div className="you">你選擇了：{res!.choiceLabel}</div>
               {res!.result}
             </div>
+            {res!.mirror && <MirrorLine m={res!.mirror} />}
             <div style={{ marginTop: 22 }}>
               <button className="btn primary" onClick={next}>
                 {st.ended || !st.pending ? '走到人生的盡頭' : '繼續'}
@@ -293,6 +294,17 @@ function PeopleSheet({ st }: { st: WorldState }) {
           <p className="note">你的選擇會慢慢累積成一些傾向，結局時會告訴你。這些只是遊戲裡的紀錄，不是人格鑑定。</p>
         </div>
       )}
+    </div>
+  );
+}
+
+function MirrorLine({ m }: { m: { text: string; key: string } }) {
+  const prev = loadMirror().filter((h) => h.keys.includes(m.key));
+  return (
+    <div className="mirrorline">
+      <span className="mk">鏡子</span>
+      {m.text}
+      {prev.length > 0 && <div className="mprev">{prev[0].name ? `上一世的${prev[0].name}，也是這樣。` : '上一世的你，也是這樣。'}</div>}
     </div>
   );
 }

@@ -74,3 +74,16 @@ export function mergeCollection(ids: string[]): string[] {
   safeSet(KEY_DEX, [...have]);
   return fresh;
 }
+
+// 鏡子：每一世留下的行為模式（只存模式代號與名字）
+const KEY_MIRROR = 'project001.ifthen.mirror.v1';
+export interface MirrorLife {
+  at: number;
+  name?: string;
+  keys: string[];
+  headline?: string;
+}
+export const loadMirror = (): MirrorLife[] => safeGet<MirrorLife[]>(KEY_MIRROR) ?? [];
+export function saveMirror(m: MirrorLife) {
+  safeSet(KEY_MIRROR, [m, ...loadMirror()].slice(0, 40));
+}

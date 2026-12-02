@@ -164,3 +164,28 @@ input[type='text'] { width: 100%; padding: 12px; border-radius: 8px; border: 1px
 .pick { appearance: none; -webkit-appearance: none; background: var(--card); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: 13px; min-height: 32px; max-width: 70px; }
 .lock { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: 13px; color: var(--muted); cursor: pointer; min-height: 32px; white-space: nowrap; }
 .lock.on { background: var(--thread); border-color: var(--thread); color: #fff; }
+
+/* ── v0.3 鏡子 ── */
+.mirrorline { margin-top: 12px; padding: 12px 16px; border-radius: 10px; font-family: var(--serif); line-height: 1.9; color: #dfe6f3; background: linear-gradient(135deg, rgba(124,141,176,.22), rgba(124,141,176,.06)); border: 1px solid rgba(124,141,176,.45); animation: fadeUp .6s ease .5s both; }
+.mirrorline .mk, .mirror .mt { display: inline-block; font-family: var(--sans); font-size: 11px; letter-spacing: .3em; color: var(--mist); margin-right: 10px; }
+.mirrorline .mprev { margin-top: 4px; font-size: 14px; color: var(--thread-soft); }
+.mirror { margin: 18px 0 8px; padding: 18px 18px 8px; border-radius: 14px; background: linear-gradient(160deg, rgba(124,141,176,.18), rgba(17,19,25,0) 70%); border: 1px solid rgba(124,141,176,.35); }
+.mirror .mt { display: block; margin-bottom: 8px; font-size: 12px; }
+.mirror .mh { font-family: var(--serif); font-size: 21px; line-height: 1.6; color: var(--paper); margin: 8px 0 10px; }
+.mirror ul { list-style: none; padding: 0; margin: 0 0 8px; border-left: 1px solid rgba(124,141,176,.5); }
+.mirror li { padding: 4px 0 8px 14px; font-family: var(--serif); color: #d6cfc3; line-height: 1.7; }
+.mirror li span { display: block; font-family: var(--sans); font-size: 12px; color: var(--muted); }
+.mirror .cnt { font-size: 13px; color: var(--muted); margin: 4px 0; }
+.mirror .brk { font-family: var(--serif); color: var(--thread-soft); line-height: 1.8; margin: 6px 0 14px; }
+.mirror .pat + .pat { border-top: 1px solid var(--line); padding-top: 8px; }
+.scale { margin: 16px 0 6px; }
+.scale > i { display: block; height: 4px; border-radius: 4px; background: var(--thread); box-shadow: 0 0 0 1px rgba(124,141,176,.35); }
+.scale { background: linear-gradient(var(--mist), var(--mist)) 0 0 / 100% 4px no-repeat; border-radius: 4px; }
+.scale .sl { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.across { font-family: var(--serif); color: #f0c9b8; line-height: 1.8; margin: 12px 0; }
+.closing { font-family: var(--serif); font-size: 19px; line-height: 1.9; color: var(--paper); text-align: center; margin: 22px 4px 18px; }
+.pastlife { font-family: var(--serif); font-size: 14px; line-height: 1.9; color: var(--mist); margin: 6px 0 0; }
+.rewindbtn { margin: 10px 0 14px; border-color: rgba(200,85,61,.55); font-family: var(--serif); }
+.endwrap { margin-top: -60px; position: relative; z-index: 1; }
+.endwrap .ending-hero { padding-top: 0; }
+.endwrap .ending-hero h1 { text-shadow: 0 2px 24px rgba(0,0,0,.7); }

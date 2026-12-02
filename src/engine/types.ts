@@ -269,6 +269,8 @@ export interface LogEntry {
   npcId?: string;
   major?: boolean;
   category: string;
+  /** 這次選擇的行為標籤（用於「鏡子」） */
+  tags?: Tag[];
 }
 
 export interface Delayed {

@@ -7,6 +7,7 @@ import { clamp as clampV } from './rng';
 import { ACTIVE, BUDDING, newRel, npcAge, react, noteTags, tickRel } from './relationship';
 import { endRel, force, later } from './actions';
 import { povShort } from './pov';
+import { mirrorEcho } from './mirror';
 import type { Ctx, EventDef } from './eventTypes';
 import type { Gender, Npc, Player, PlayerSetup, Rel, Scene, WorldState } from './types';
 import { EVENTS, EVENT_MAP } from '../data/events/index';
@@ -483,6 +484,8 @@ function rebuildCtx(st: WorldState, rng: Rng): { def: EventDef; c: Ctx } {
 export interface ChoiceResult {
   result: string;
   choiceLabel: string;
+  /** 這次觸發了鏡子的映照 */
+  mirror?: { text: string; key: string };
 }
 
 const MEET_HOW: Record<string, string> = {};
@@ -552,7 +555,11 @@ export function choose(st: WorldState, index: number): ChoiceResult {
     npcId: def.target === 'none' ? undefined : c.npc.id,
     major: def.major,
     category: def.category,
+    tags: ch.tags,
   });
+  // 鏡子：同樣的處境、同樣的反應，第三次時輕聲映照
+  const echo = mirrorEcho(st);
+  if (echo) st.log[st.log.length - 1].result = `${result}\n\n${echo.text}`;
   normalize(st);
   st.lastFired[def.id] = st.turn;
   st.firedCount[def.id] = (st.firedCount[def.id] ?? 0) + 1;
@@ -563,7 +570,7 @@ export function choose(st: WorldState, index: number): ChoiceResult {
   saveRng(st, rng);
   st.pending = st.ended ? null : nextScene(st);
   if (!st.pending) st.ended = true;
-  return { result, choiceLabel: label };
+  return { result, choiceLabel: label, mirror: echo ?? undefined };
 }
 
 /** 事件可能直接加減數值，統一夾回 0–100 */

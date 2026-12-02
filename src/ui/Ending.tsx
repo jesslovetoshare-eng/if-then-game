@@ -5,7 +5,9 @@ import { povStory } from '../engine/pov';
 import { COLLECTION, unlockedBy } from '../engine/collection';
 import type { Npc, WorldState } from '../engine/types';
 import { drawShareCard, downloadCanvas } from './shareCard';
-import { loadCollection, mergeCollection, type ArchivedLife } from './storage';
+import { loadCollection, loadMirror, mergeCollection, saveMirror, type ArchivedLife } from './storage';
+import { acrossLives, mirrorOf } from '../engine/mirror';
+import { SceneArt } from './SceneArt';
 import freq from '../data/ending_frequency.json';
 
 type ReplayMode = 'same-self' | 'keep-partner' | 'crossroad' | 'random' | 'same-world';
@@ -47,10 +49,14 @@ export function Ending({
       .map((r) => ({ npc: st.npcs.find((n) => n.id === r.npcId)!, rel: r }));
   }, [st]);
   const admirers = useMemo(() => secretAdmirers(st), [st]);
+  const mirror = useMemo(() => mirrorOf(st), [st]);
+  const [past] = useState(() => loadMirror());
+  const across = useMemo(() => acrossLives(mirror.keys, past), [mirror, past]);
 
   useEffect(() => {
     if (archived.current) return;
     archived.current = true;
+    saveMirror({ at: Date.now(), name: st.player.name, keys: mirror.keys, headline: mirror.patterns[0]?.headline });
     const unlocked = unlockedBy(st, s.archetypeId);
     setFresh(mergeCollection(unlocked));
     onArchive({
@@ -78,11 +84,57 @@ export function Ending({
 
   return (
     <div className="app">
-      <div className="wrap">
+      <SceneArt seed={`end-${s.seedCode}`} category="fate" eventId="ending" age={s.finalAge} />
+      <div className="wrap endwrap">
         <div className="ending-hero">
           <div className="k">{s.finalAge} 歲・這一生的形狀</div>
           <h1>{s.title}</h1>
           <div className="sub">{s.subtitle}</div>
+        </div>
+        <div className="mirror">
+          <div className="mt">鏡子</div>
+          <p className="note" style={{ marginTop: 0 }}>不是評分，也不是人格鑑定。只是把你在相似時刻做過的選擇，放在一起看。</p>
+          {mirror.patterns.length === 0 && <p className="mh">這一生，你沒有固定的樣子。每一次，你都重新決定要成為誰。</p>}
+          {mirror.patterns.map((p) => (
+            <div className="pat" key={p.key}>
+              <p className="mh">{p.headline}</p>
+              <ul>
+                {p.moments.map((m, i) => (
+                  <li key={i}>
+                    <span>{m.age} 歲・{m.title}{m.who ? `・${m.who}` : ''}</span>
+                    「{m.choice}」
+                  </li>
+                ))}
+              </ul>
+              <p className="cnt">{p.total} 次相似的時刻裡，有 {p.count} 次是這樣。</p>
+              {p.sit !== 'first' && (
+                <button className="btn rewindbtn" onClick={() => onReplay('crossroad', p.moments[p.moments.length - 1].index)}>
+                  回到 {p.moments[p.moments.length - 1].age} 歲那一刻，換一句話
+                  <small>同一個世界、同一個人。只有你說的話不一樣。</small>
+                </button>
+              )}
+              {p.broke && (
+                <p className="brk">
+                  但在 {p.broke.age} 歲那年，在「{p.broke.title}」，你選了不一樣的路：「{p.broke.choice}」
+                </p>
+              )}
+            </div>
+          ))}
+          {mirror.said + mirror.unsaid > 0 && (
+            <div className="scale" aria-label="說出口與留在心裡">
+              <i style={{ width: `${(mirror.said / (mirror.said + mirror.unsaid)) * 100}%` }} />
+              <div className="sl">
+                <span>說出口 {mirror.said}</span>
+                <span>留在心裡 {mirror.unsaid}</span>
+              </div>
+            </div>
+          )}
+          {across.map((a) => (
+            <p className="across" key={a.key}>
+              {a.line}
+            </p>
+          ))}
+          <p className="closing">{mirror.closing}</p>
         </div>
         <div className="quote">「{s.quote}」</div>
         <div className="stats">

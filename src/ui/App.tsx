@@ -3,6 +3,7 @@ import { choose, newGame, recipeOf, rewindTo, replay } from '../engine/game';
 import { parseSeedCode, summarize, type LifeSummary } from '../engine/endings';
 import { randomSeed } from '../engine/rng';
 import type { Npc, PlayerSetup, WorldState } from '../engine/types';
+import { loadMirror } from './storage';
 import { archiveLife, clearCurrent, deleteArchived, loadArchive, loadCurrent, loadPrefs, saveCurrent, savePrefs, type ArchivedLife, type Prefs } from './storage';
 import { Setup } from './Setup';
 import { Play } from './Play';
@@ -175,6 +176,9 @@ export default function App() {
   // 標題畫面
   const archive = loadArchive();
   const hasSaved = !!(saved?.state && !saved.state.ended);
+  const mirrors = loadMirror();
+  const lastMirror = mirrors[0];
+  const mirrorCount = mirrors.length;
   return (
     <div className="app titlescreen">
       <SceneArt seed="title-night" category="fate" eventId="title" age={30} tall />
@@ -186,6 +190,17 @@ export default function App() {
           <br />
           一個瞬間的選擇，會把你帶到哪一種人生？
         </p>
+        {lastMirror && (
+          <p className="pastlife">
+            你已經活過 {mirrorCount} 次。上一次，你叫{lastMirror.name ?? '某個人'}。
+            {lastMirror.headline && (
+              <>
+                <br />
+                {lastMirror.headline}
+              </>
+            )}
+          </p>
+        )}
         <div className="stack" style={{ marginTop: 26 }}>
           {hasSaved && (
             <button

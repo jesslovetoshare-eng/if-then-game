@@ -1,6 +1,6 @@
 {
   "lives": 1000,
-  "generatedAt": "2026-12-02T05:52:45.724Z",
+  "generatedAt": "2026-12-02T06:03:45.050Z",
   "note": "依自動模擬（混合 7 種選擇策略）計算的遊戲內結局出現比例，不是真實玩家統計。",
   "distribution": {
     "full_unmarried": 0.216,
