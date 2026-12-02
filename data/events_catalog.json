@@ -1,0 +1,4920 @@
+{
+  "count": 104,
+  "events": [
+    {
+      "event_id": "meet_party",
+      "category": "meet",
+      "title": "朋友的聚會",
+      "applicable_life_stage": "18–70 歲",
+      "prerequisites": "無",
+      "character_conditions": "尚未認識的人",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "笑著說「看來我們品味一樣」，順勢聊下去",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "拉著對方一起吐槽主人的選歌",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "點個頭，把甜點擺好",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 4,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "rosenfeld2019",
+        "joel2017"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "meet_app",
+      "category": "meet",
+      "title": "配對成功",
+      "applicable_life_stage": "18–65 歲",
+      "prerequisites": "無",
+      "character_conditions": "尚未認識的人",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "主動傳第一句訊息，問那座山在哪裡",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "等對方先開口",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "其實有點累了，關掉 App",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 4,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "rosenfeld2019",
+        "finkel2012"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "meet_work",
+      "category": "meet",
+      "title": "新的合作對象",
+      "applicable_life_stage": "20–65 歲",
+      "prerequisites": "無",
+      "character_conditions": "尚未認識的人",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "答應，順便聊聊工作以外的事",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "答應，但保持同事之間的分寸",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "說還有事，下次吧",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 4,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "rosenfeld2019",
+        "joel2017"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "meet_class",
+      "category": "meet",
+      "title": "週末的課",
+      "applicable_life_stage": "18–80 歲",
+      "prerequisites": "無",
+      "character_conditions": "尚未認識的人",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "教對方你剛學會的那招",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "約好每週一起當課堂上最差的兩個人",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "專心捏自己的",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 4,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "rosenfeld2019",
+        "joel2017"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "meet_club",
+      "category": "meet",
+      "title": "社團新人",
+      "applicable_life_stage": "18–75 歲",
+      "prerequisites": "無",
+      "character_conditions": "尚未認識的人",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "提議下次一起去賞鳥",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "拉對方加入社團的群組",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "跟大家一起下山",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 4,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "rosenfeld2019",
+        "joel2017"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "meet_travel",
+      "category": "meet",
+      "title": "旅途中的人",
+      "applicable_life_stage": "18–70 歲",
+      "prerequisites": "無",
+      "character_conditions": "尚未認識的人",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "提議明天一起走",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "交換 IG，說回台灣再聚",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "借了鹽，道了晚安",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 4,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "rosenfeld2019",
+        "joel2017"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "meet_wedding",
+      "category": "meet",
+      "title": "婚禮的同桌",
+      "applicable_life_stage": "22–60 歲",
+      "prerequisites": "無",
+      "character_conditions": "尚未認識的人",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "問對方是新郎還是新娘那邊的朋友",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "約好下次誰結婚都要坐同一桌",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "專心吃菜",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 4,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "rosenfeld2019",
+        "joel2017"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "meet_neighbor",
+      "category": "meet",
+      "title": "同一棟樓",
+      "applicable_life_stage": "20–85 歲",
+      "prerequisites": "無",
+      "character_conditions": "尚未認識的人",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "笑著說：「那至少先交換外送優惠碼。」",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "約好以後颱風天互相照應",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "喘著氣笑一笑",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 4,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "rosenfeld2019",
+        "joel2017"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "meet_intro",
+      "category": "meet",
+      "title": "被安排的見面",
+      "applicable_life_stage": "25–55 歲",
+      "prerequisites": "無",
+      "character_conditions": "尚未認識的人",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "乾脆坦白：「我也是被叫來的。」然後認真聊",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "跟對方結盟，一起應付長輩",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "吃完飯就禮貌告辭",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 4,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "tw_moi_marriage"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "meet_online",
+      "category": "meet",
+      "title": "線上讀書會",
+      "applicable_life_stage": "18–80 歲",
+      "prerequisites": "無",
+      "character_conditions": "尚未認識的人",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "提議下次見面聊",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "開始每週互傳書單",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "回個「謝謝」",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 4,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "rosenfeld2019",
+        "joel2017"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "meet_flight",
+      "category": "fate",
+      "title": "錯過的班機",
+      "applicable_life_stage": "20–75 歲",
+      "prerequisites": "無",
+      "character_conditions": "尚未認識的人",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "提議一起去吃宵夜",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "一起抱怨航空公司，交換聯絡方式",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "戴上耳機休息",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 4,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "rare",
+      "research_reference": [
+        "rosenfeld2019",
+        "joel2017"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "meet_late",
+      "category": "meet",
+      "title": "晚來的相遇",
+      "applicable_life_stage": "55–95 歲",
+      "prerequisites": "無",
+      "character_conditions": "尚未認識的人",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "問對方下週要不要一起去喝茶",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "約好每週一起練字",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "在公車站道別",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 4,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "rosenfeld2019",
+        "joel2017"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "meet_dog",
+      "category": "meet",
+      "title": "狗公園",
+      "applicable_life_stage": "22–80 歲",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "尚未認識的人",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "問對方明天同一時間會不會再來",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "約好讓兩隻狗當朋友",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "牽好狗繩，各自離開",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 4,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "rosenfeld2019",
+        "joel2017"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "spark_brief_chapter",
+      "category": "spark",
+      "title": "短短的一章",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "尚未認識的人",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "那是一段好的回憶",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "還是有一點遺憾",
+          "tags": [
+            "disclose"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "它讓你更知道自己要什麼",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 6,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "karney1995",
+        "rosenfeld2019"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "spark_texting",
+      "category": "spark",
+      "title": "訊息的節奏",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "照自己的步調回，不刻意",
+          "tags": [
+            "honest"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "配合對方的節奏",
+          "tags": [
+            "accommodate"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "直接約出來見面，比打字清楚",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "先冷一冷，看對方會不會主動",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 12,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "hazan1987",
+        "fraley2000"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "spark_no_reply",
+      "category": "spark",
+      "title": "已讀不回",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "再傳一則：「沒事，想到你而已」",
+          "tags": [
+            "express"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "問清楚：「是不是我說錯什麼？」",
+          "tags": [
+            "disclose"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "不追了，去過自己的生活",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 12,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "fraley2000"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "spark_first_date",
+      "category": "spark",
+      "title": "第一次單獨見面",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "分享一件你很少跟人說的小事",
+          "tags": [
+            "disclose"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "用玩笑化解沉默",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "多問問對方，認真聽",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "直接說：「我很喜歡跟你相處。」",
+          "tags": [
+            "express"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [
+        "spark_confess",
+        "spark_define"
+      ],
+      "cooldown_turns": 14,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "joel2017",
+        "eastwick2014"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "spark_confess",
+      "category": "spark",
+      "title": "要不要說出口",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "說出口：「我喜歡你。」",
+          "tags": [
+            "express"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "先不說，再多相處一陣子",
+          "tags": [
+            "delay"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "開玩笑帶過，保持朋友的安全距離",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "有（延遲效果或後續事件）",
+      "follow_up_events": [],
+      "cooldown_turns": 10,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "major",
+      "research_reference": [
+        "joel2017",
+        "sternberg1986"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "npc_confesses",
+      "category": "spark",
+      "title": "對方先說了",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "說好",
+          "tags": [
+            "accept"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "誠實說自己還不確定，需要時間",
+          "tags": [
+            "honest",
+            "delay"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "溫柔地拒絕",
+          "tags": [
+            "decline"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 8,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "major",
+      "research_reference": [
+        "hazan1987"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "npc_confesses_while_taken",
+      "category": "spark",
+      "title": "不是時候的告白",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "說清楚：你現在有在乎的人",
+          "tags": [
+            "honest",
+            "boundary"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "什麼都沒說，但也沒有拒絕",
+          "tags": [
+            "conceal"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "開始認真想：現在的關係是不是你要的",
+          "tags": [
+            "explore"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "有（延遲效果或後續事件）",
+      "follow_up_events": [],
+      "cooldown_turns": 15,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "rare",
+      "research_reference": [
+        "rusbult1980",
+        "le2003"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "spark_define",
+      "category": "spark",
+      "title": "我們現在算什麼",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "commit"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "享受現在，不急著定義",
+          "tags": [
+            "delay"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "這種不確定讓你累了，慢慢退開",
+          "tags": [
+            "distance",
+            "self"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 6,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "stanley2006"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "spark_multiple",
+      "category": "spark",
+      "title": "不只一個人",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "decline"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "兩個都不去，你需要想清楚自己要什麼",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 16,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "schwartz2004",
+        "finkel2012"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "spark_their_ex",
+      "category": "spark",
+      "title": "前任的影子",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "問：「是很重要的人嗎？」",
+          "tags": [
+            "disclose"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "假裝沒看到",
+          "tags": [
+            "conceal"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "明確說：你需要知道自己在跟一個準備好的人相處",
+          "tags": [
+            "assert",
+            "boundary"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 12,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "spielmann2013"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "spark_distance",
+      "category": "spark",
+      "title": "對方要去外地",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "說：「我們可以試試遠距離。」",
+          "tags": [
+            "commit"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "說：「去吧，這是你的人生。」",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "請對方留下來",
+          "tags": [
+            "us",
+            "express"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 20,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "jiang2013"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "spark_friend_deepen",
+      "category": "spark",
+      "title": "朋友之間",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "說一件你很少提起的家裡的事",
+          "tags": [
+            "disclose"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "講鬼故事嚇對方",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "珍惜這份友情，不多想",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 12,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "sternberg1986"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "interest_taken",
+      "category": "spark",
+      "title": "對方有了別人",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "真心按個讚",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "傳訊息問問近況",
+          "tags": [
+            "express"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "默默取消追蹤",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "eastwick2014"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "interest_moves_abroad",
+      "category": "fate",
+      "title": "去很遠的地方",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "在離開前說出你的感覺",
+          "tags": [
+            "express"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "幫對方辦一場歡送會",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "什麼都不說",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "有（延遲效果或後續事件）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "uncommon",
+      "research_reference": [],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "meet_again_parallel",
+      "category": "fate",
+      "title": "似曾相識",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "任何認識的人",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "這一次，主動開口",
+          "tags": [
+            "invite",
+            "express"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "這一次，先當朋友",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "讓這個宇宙的你們錯過",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "rare",
+      "research_reference": [],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "spark_rejected_later",
+      "category": "spark",
+      "title": "被拒絕之後",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "拉開距離，讓自己放下",
+          "tags": [
+            "self",
+            "distance"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "繼續當朋友，也繼續喜歡",
+          "tags": [
+            "accommodate"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "再試一次",
+          "tags": [
+            "express"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 15,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "baumeister1993"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "spark_bad_timing",
+      "category": "spark",
+      "title": "時機",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "陪伴就好，什麼都不要求",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "還是告訴對方你的心意",
+          "tags": [
+            "express"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "先退一步，等對方好一點再說",
+          "tags": [
+            "delay"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 12,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "agnew2019"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "daily_chores",
+      "category": "daily",
+      "title": "水槽裡的碗",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "默默洗掉，不想為這種小事吵",
+          "tags": [
+            "accommodate"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "提議一起排一張家務表",
+          "tags": [
+            "assert",
+            "us"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "直接說：「你每次都這樣。」",
+          "tags": [
+            "criticize"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "放著，看誰先受不了",
+          "tags": [
+            "stonewall"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 6,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "carlson2016",
+        "gottman1999"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "daily_sleep",
+      "category": "daily",
+      "title": "兩種作息",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "每週固定一晚一起晚睡、聊天",
+          "tags": [
+            "us",
+            "repair"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "各睡各的節奏，接受這就是你們",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "要求對方配合早點睡",
+          "tags": [
+            "assert"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 10,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "troxel2010"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "daily_alone",
+      "category": "daily",
+      "title": "一個人的時間",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": {
+        "base_weight": 1
+      },
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "self",
+            "honest"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "us"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "表面答應，心裡有點不是滋味",
+          "tags": [
+            "conceal"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 8,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "deci2014",
+        "knee2005"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "daily_pet",
+      "category": "daily",
+      "title": "要不要養一隻",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "去看看牠",
+          "tags": [
+            "us",
+            "accept"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "誠實說自己還沒準備好負責一條生命",
+          "tags": [
+            "honest",
+            "delay"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "說好，但心裡知道照顧的大概會是你",
+          "tags": [
+            "accommodate"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 20,
+      "once": true,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "sdt_ryan2000"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "daily_new_year",
+      "category": "culture",
+      "title": "過年回哪裡",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "提議今年除夕在對方家，初二回你家",
+          "tags": [
+            "accommodate",
+            "us"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "堅持輪流，一年一邊",
+          "tags": [
+            "assert"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "乾脆兩個人出國過年",
+          "tags": [
+            "self",
+            "explore"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 8,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "tw_family_values",
+        "bowen1978"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "daily_trip",
+      "category": "daily",
+      "title": "第一次一起旅行",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "笑出來，把迷路當成冒險",
+          "tags": [
+            "humor",
+            "explore"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "冷靜拿出紙本地圖帶路",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "忍不住抱怨是誰說不用買網卡的",
+          "tags": [
+            "criticize"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 10,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "aron2000"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "daily_their_friends",
+      "category": "daily",
+      "title": "對方的朋友",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": {
+        "base_weight": 0.8
+      },
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "回家後跟對方說你不舒服",
+          "tags": [
+            "assert",
+            "honest"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "算了，可能是你太敏感",
+          "tags": [
+            "accommodate"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "當場冷冷地回一句",
+          "tags": [
+            "criticize"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "以後找理由少參加",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 12,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "sprecher2002"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "daily_small_bid",
+      "category": "daily",
+      "title": "你看，那朵雲",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": {
+        "base_weight": 1.4
+      },
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "放下手邊的事，走過去看",
+          "tags": [
+            "us",
+            "care"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "頭也不抬：「嗯，等一下。」",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "「哪有，比較像你。」",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 4,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "gottman1999",
+        "driver2003"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "daily_anniversary",
+      "category": "daily",
+      "title": "忘記的日子",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "老實道歉，說明天補一個",
+          "tags": [
+            "apologize",
+            "honest"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "假裝早就記得，急忙訂外送蛋糕",
+          "tags": [
+            "conceal"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "說：「其實紀念日也沒那麼重要吧？」",
+          "tags": [
+            "assert"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 15,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "daily_ordinary",
+      "category": "daily",
+      "title": "平凡的一年",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "提議一起學一件新的事",
+          "tags": [
+            "explore",
+            "us"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "平凡就是幸福，什麼都不用改變",
+          "tags": [
+            "stay"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "你開始覺得少了點什麼",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 3,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "sternberg1986",
+        "karney1995"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "money_job_loss",
+      "category": "money",
+      "title": "失業",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "disclose"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "先不說，假裝每天去上班",
+          "tags": [
+            "conceal"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "把它當成轉行的機會",
+          "tags": [
+            "explore",
+            "self"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "有（延遲效果或後續事件）",
+      "follow_up_events": [],
+      "cooldown_turns": 25,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "conger1990",
+        "karney1995"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "money_promotion_abroad",
+      "category": "money",
+      "title": "外派的機會",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "去",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "不去",
+          "tags": [
+            "us",
+            "stay"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "commit"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 40,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "major",
+      "research_reference": [
+        "jiang2013",
+        "elder1974"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "money_startup",
+      "category": "money",
+      "title": "想要創業",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "全力支持，必要時拿出共同存款",
+          "tags": [
+            "us",
+            "care"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "支持，但說清楚可以動用的金額上限",
+          "tags": [
+            "assert",
+            "care"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "勸對方再想想",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "有（延遲效果或後續事件）",
+      "follow_up_events": [],
+      "cooldown_turns": 30,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "conger1990"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "money_income_gap",
+      "category": "money",
+      "title": "誰付帳",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "提議依收入比例分擔",
+          "tags": [
+            "assert",
+            "honest"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "不提了，錢的事談起來太傷感情",
+          "tags": [
+            "conceal"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "用其他方式「還」：多做家事、準備驚喜",
+          "tags": [
+            "accommodate",
+            "care"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 12,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "dew2012",
+        "blau1964"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "money_debt",
+      "category": "money",
+      "title": "一張帳單",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "平靜地問清楚",
+          "tags": [
+            "honest",
+            "care"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "質問對方為什麼要隱瞞",
+          "tags": [
+            "criticize"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "偷偷幫忙還一部分",
+          "tags": [
+            "accommodate",
+            "conceal"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 40,
+      "once": true,
+      "major_crossroad": false,
+      "rarity": "rare",
+      "research_reference": [
+        "dew2012"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "money_house",
+      "category": "money",
+      "title": "要不要買房",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "買，有個自己的家很重要",
+          "tags": [
+            "commit",
+            "us"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "繼續租，保留彈性",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "說好，但要求兩人產權登記清楚",
+          "tags": [
+            "assert",
+            "commit"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 25,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "uncommon",
+      "research_reference": [
+        "tw_housing"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "money_market_crash",
+      "category": "money",
+      "title": "景氣寒冬",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": {
+        "base_weight": 1
+      },
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "縮衣節食，先保住現金",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "危機入市，賭一把",
+          "tags": [
+            "explore"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "把時間花在陪伴身邊的人",
+          "tags": [
+            "care",
+            "us"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": true,
+      "major_crossroad": false,
+      "rarity": "rare",
+      "research_reference": [
+        "conger1990",
+        "elder1974"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "work_burnout",
+      "category": "money",
+      "title": "燃燒殆盡",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "請長假，好好休息",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "撐著，等這個專案結束就好",
+          "tags": [
+            "accommodate"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "跟身邊的人說你撐不住了",
+          "tags": [
+            "disclose"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 15,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "karney1995"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "money_partner_promotion",
+      "category": "money",
+      "title": "對方升遷了",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "真心為對方高興",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "說出你其實有點羨慕，也有點不安",
+          "tags": [
+            "disclose",
+            "honest"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "開始更拚命工作，不想被比下去",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 20,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "blau1964"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "define_relationship",
+      "category": "family",
+      "title": "更認真的那一步",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "好",
+          "tags": [
+            "commit"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "說你喜歡現在，但還不想公開",
+          "tags": [
+            "delay"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "這讓你意識到，你其實沒有那麼確定",
+          "tags": [
+            "honest",
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 4,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "stanley2006",
+        "rusbult1980"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "family_meet_parents",
+      "category": "family",
+      "title": "見家長",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "真誠回答每個問題，包括不太體面的部分",
+          "tags": [
+            "honest"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "努力表現出長輩會喜歡的樣子",
+          "tags": [
+            "accommodate"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "輕鬆做自己，被問到太私人的就笑著帶過",
+          "tags": [
+            "boundary",
+            "humor"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 10,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "bowen1978",
+        "tw_family_values"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "family_opposition",
+      "category": "family",
+      "title": "家人反對",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "請對方決定，你會尊重",
+          "tags": [
+            "boundary"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "主動去拜訪，試著讓他們認識你",
+          "tags": [
+            "care",
+            "us"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "說：「如果你家人永遠不接受，我們怎麼辦？」",
+          "tags": [
+            "honest",
+            "assert"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 20,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "sprecher2002",
+        "bowen1978"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "family_cohabit",
+      "category": "family",
+      "title": "要不要住在一起",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "好，一起住",
+          "tags": [
+            "commit",
+            "us"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "先討論好家務、開銷、各自的空間再說",
+          "tags": [
+            "assert",
+            "commit"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "還不想，你需要自己的空間",
+          "tags": [
+            "delay",
+            "self"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 12,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "major",
+      "research_reference": [
+        "stanley2006",
+        "rhoades2009"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "family_propose",
+      "category": "family",
+      "title": "求婚",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "單膝跪下",
+          "tags": [
+            "commit",
+            "express"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "先試探性地聊聊對婚姻的想法",
+          "tags": [
+            "honest"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "把戒指收起來，還不是時候",
+          "tags": [
+            "delay"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 12,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "major",
+      "research_reference": [
+        "stanley2006",
+        "tw_moi_marriage"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "npc_proposes",
+      "category": "family",
+      "title": "對方求婚了",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "答應",
+          "tags": [
+            "accept",
+            "commit"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "說你愛對方，但不想結婚",
+          "tags": [
+            "honest",
+            "boundary"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "說你需要時間",
+          "tags": [
+            "delay"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 8,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "major",
+      "research_reference": [
+        "stanley2006"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "family_children",
+      "category": "family",
+      "title": "要不要有孩子",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "想",
+          "tags": [
+            "honest",
+            "us"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "不想",
+          "tags": [
+            "honest",
+            "self"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "說不確定，想多聊聊",
+          "tags": [
+            "disclose"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "有（延遲效果或後續事件）",
+      "follow_up_events": [],
+      "cooldown_turns": 15,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "major",
+      "research_reference": [
+        "twenge2003",
+        "tw_moi_marriage",
+        "nelson2014"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "family_infertility",
+      "category": "family",
+      "title": "等不到的消息",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "一起嘗試人工生殖",
+          "tags": [
+            "us",
+            "commit"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "考慮收養",
+          "tags": [
+            "explore",
+            "care"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "接受兩個人的生活",
+          "tags": [
+            "care",
+            "stay"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "rare",
+      "research_reference": [
+        "greil1997"
+      ],
+      "content_safety_flags": [
+        "不孕"
+      ],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "family_new_parent",
+      "category": "family",
+      "title": "新手的夜晚",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "你起來，讓對方繼續睡",
+          "tags": [
+            "care",
+            "accommodate"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "說好輪班表，不管多累都照表",
+          "tags": [
+            "assert",
+            "us"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "裝睡",
+          "tags": [
+            "stonewall"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "doss2009",
+        "twenge2003"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "family_elder_care",
+      "category": "family",
+      "title": "照顧長輩",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "接回家自己照顧",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "請看護，自己負擔費用",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "召開家庭會議，要求兄弟姊妹分擔",
+          "tags": [
+            "assert"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 25,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "pinquart2003",
+        "tw_family_values"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "family_stepkids",
+      "category": "family",
+      "title": "對方的孩子",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "說：「我知道，我也不想取代誰。」",
+          "tags": [
+            "boundary",
+            "honest"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "努力討好，買禮物、帶出去玩",
+          "tags": [
+            "accommodate"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "跟對方說，你需要時間適應這件事",
+          "tags": [
+            "disclose"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 20,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "coleman2000"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "family_in_laws",
+      "category": "family",
+      "title": "對方家人的期待",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "請對方去跟自己的家人溝通",
+          "tags": [
+            "boundary",
+            "assert"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "為了和平，先照做",
+          "tags": [
+            "accommodate"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "你親自打電話婉拒",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 12,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "bowen1978",
+        "tw_family_values"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "family_kid_grows",
+      "category": "family",
+      "title": "孩子長大了",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "重新認識身邊的伴侶",
+          "tags": [
+            "us"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "把時間留給自己，學一件新的事",
+          "tags": [
+            "self",
+            "explore"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "每天傳訊息給孩子",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 25,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "nelson2014"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "family_remarry",
+      "category": "family",
+      "title": "再婚的考慮",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "會，這次想好好地再試一次",
+          "tags": [
+            "commit"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "不了，相愛不一定要結婚",
+          "tags": [
+            "honest",
+            "boundary"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "說出你對上一段婚姻的恐懼",
+          "tags": [
+            "disclose"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 15,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "uncommon",
+      "research_reference": [
+        "coleman2000"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "conflict_cold_war",
+      "category": "conflict",
+      "title": "冷戰第三天",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "走過去說：「我們可以談談嗎？」",
+          "tags": [
+            "repair"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "先道歉，就算你覺得不全是你的錯",
+          "tags": [
+            "apologize",
+            "accommodate"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "繼續回房間，等對方先開口",
+          "tags": [
+            "stonewall"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "把這三天憋的話全部說出來",
+          "tags": [
+            "criticize",
+            "honest"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 6,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "gottman1999",
+        "gottman2000"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "conflict_jealousy",
+      "category": "conflict",
+      "title": "那個名字",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "直接說：「我看到照片，有點不安。」",
+          "tags": [
+            "disclose",
+            "honest"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "問對方那個同事是誰，問得很仔細",
+          "tags": [
+            "jealous"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "什麼都不說，但開始注意對方的手機",
+          "tags": [
+            "jealous",
+            "conceal"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "告訴自己：信任是自己的選擇",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 10,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "hazan1987",
+        "fraley2000"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "conflict_desire",
+      "category": "conflict",
+      "title": "親密的落差",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "找一個不累的時候，好好談這件事",
+          "tags": [
+            "disclose",
+            "assert"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "配合對方的步調，不說出自己的需要",
+          "tags": [
+            "accommodate"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "用其他方式靠近：牽手、擁抱、一起洗澡",
+          "tags": [
+            "care",
+            "explore"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "不談了，談了也只是尷尬",
+          "tags": [
+            "stonewall"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 12,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "impett2008",
+        "muise2016"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "conflict_phone",
+      "category": "conflict",
+      "title": "手機的密碼",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "好啊，我沒什麼好藏的",
+          "tags": [
+            "accommodate",
+            "us"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "說：「我愛你，但我需要一些隱私。」",
+          "tags": [
+            "boundary"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "問對方為什麼會這樣想，是不是不安",
+          "tags": [
+            "care",
+            "disclose"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 15,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "knee2005"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "conflict_temptation",
+      "category": "conflict",
+      "title": "模糊的界線",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "婉拒，回房間打電話給伴侶",
+          "tags": [
+            "us",
+            "boundary"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "去喝一杯，但只是喝一杯",
+          "tags": [
+            "explore"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "越過了那條線",
+          "tags": [
+            "conceal"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "有（延遲效果或後續事件）",
+      "follow_up_events": [],
+      "cooldown_turns": 20,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "rusbult1980",
+        "le2003",
+        "drigotas1999"
+      ],
+      "content_safety_flags": [
+        "外遇"
+      ],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "secret_found",
+      "category": "conflict",
+      "title": "被發現的事",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "全部坦白，不辯解",
+          "tags": [
+            "honest",
+            "apologize"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "否認",
+          "tags": [
+            "conceal"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "反問：「你為什麼要看我手機？」",
+          "tags": [
+            "criticize"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "有（延遲效果或後續事件）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "major",
+      "research_reference": [
+        "drigotas1999",
+        "fincham2004"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "conflict_big_fight",
+      "category": "conflict",
+      "title": "說了不該說的話",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "停下來，說：「我們都先冷靜一下，明天再談。」",
+          "tags": [
+            "repair"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "道歉：「那不是我真正的意思。」",
+          "tags": [
+            "apologize"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "摔門出去",
+          "tags": [
+            "stonewall",
+            "criticize"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "說：「也許那就是真心話。」",
+          "tags": [
+            "honest",
+            "end"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "有（延遲效果或後續事件）",
+      "follow_up_events": [],
+      "cooldown_turns": 8,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "gottman1999",
+        "gottman2000"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "conflict_control",
+      "category": "conflict",
+      "title": "關心還是控制",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "告訴信任的朋友或家人你最近的狀況",
+          "tags": [
+            "disclose",
+            "self"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "明確說出界線：「我會繼續見我的朋友。」",
+          "tags": [
+            "boundary"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "為了不讓對方難過，順著對方",
+          "tags": [
+            "accommodate"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "決定離開這段關係",
+          "tags": [
+            "end",
+            "self"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 8,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "stark2007",
+        "tw_113"
+      ],
+      "content_safety_flags": [
+        "控制關係",
+        "情緒勒索"
+      ],
+      "skippable_heavy": true
+    },
+    {
+      "event_id": "npc_breakup",
+      "category": "conflict",
+      "title": "對方想結束",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "尊重對方的決定",
+          "tags": [
+            "boundary"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "請對方再給一次機會",
+          "tags": [
+            "us",
+            "repair"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "說：「好，那就這樣吧。」然後轉身離開",
+          "tags": [
+            "stonewall"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "major",
+      "research_reference": [
+        "rusbult1980",
+        "le2003",
+        "joel2020"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "npc_wants_divorce",
+      "category": "conflict",
+      "title": "離婚協議書",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "提議一起去做伴侶諮商",
+          "tags": [
+            "repair",
+            "us"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "簽字，好好分開",
+          "tags": [
+            "boundary"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "拒絕，你不想放棄",
+          "tags": [
+            "stay",
+            "jealous"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "major",
+      "research_reference": [
+        "gottman2000",
+        "tw_moi_divorce",
+        "amato2010"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "player_doubt",
+      "category": "conflict",
+      "title": "還要繼續嗎",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "提出分開",
+          "tags": [
+            "end",
+            "honest"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "再努力一次：說出你所有的不滿和需要",
+          "tags": [
+            "assert",
+            "disclose",
+            "repair"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "為了投入的一切、為了不讓大家失望，留下來",
+          "tags": [
+            "stay",
+            "accommodate"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "先照顧好自己，關係的事慢慢看",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 10,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "major",
+      "research_reference": [
+        "rusbult1980",
+        "le2003",
+        "karney1995"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "conflict_repair_ritual",
+      "category": "conflict",
+      "title": "和好的方式",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "「好啊，就說『要不要吃滷味』。」",
+          "tags": [
+            "humor",
+            "repair"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "說你更需要的是真正把問題談完",
+          "tags": [
+            "assert"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "覺得有點幼稚，敷衍過去",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 8,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "gottman1999",
+        "driver2003"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "conflict_values_clash",
+      "category": "conflict",
+      "title": "不同的未來",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "找出兩個人都能接受的中間點",
+          "tags": [
+            "us",
+            "assert"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "為了對方，調整你的人生計畫",
+          "tags": [
+            "accommodate",
+            "us"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "承認你們想要的人生不一樣",
+          "tags": [
+            "honest",
+            "end"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 15,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "joel2020",
+        "gaunt2006"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "life_illness",
+      "category": "life",
+      "title": "健康檢查",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "積極治療，也開始好好照顧自己",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "不想讓人擔心，自己默默處理",
+          "tags": [
+            "conceal"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "借這個機會，重新想想自己要怎麼活",
+          "tags": [
+            "explore",
+            "self"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "有（延遲效果或後續事件）",
+      "follow_up_events": [],
+      "cooldown_turns": 20,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "kiecolt2001",
+        "umberson2010"
+      ],
+      "content_safety_flags": [
+        "疾病"
+      ],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "life_partner_illness",
+      "category": "life",
+      "title": "照顧你愛的人",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "「我哪裡都不會去。」",
+          "tags": [
+            "care",
+            "commit"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "照顧對方，也找人分擔，不讓自己垮掉",
+          "tags": [
+            "care",
+            "boundary"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "你發現自己沒有力氣",
+          "tags": [
+            "honest",
+            "self"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 25,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "kiecolt2001",
+        "pinquart2003"
+      ],
+      "content_safety_flags": [
+        "疾病"
+      ],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "life_move_city",
+      "category": "life",
+      "title": "換一座城市",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "搬",
+          "tags": [
+            "explore",
+            "self"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "不搬",
+          "tags": [
+            "stay"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 30,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "uncommon",
+      "research_reference": [
+        "elder1974"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "life_parent_loss",
+      "category": "life",
+      "title": "最後一次見面",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "讓自己好好難過",
+          "tags": [
+            "disclose"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "忙著處理後事，沒時間哭",
+          "tags": [
+            "conceal"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "開始想起那些來不及說的話",
+          "tags": [
+            "explore"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "有（延遲效果或後續事件）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": true,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "umberson2010",
+        "bonanno2004"
+      ],
+      "content_safety_flags": [
+        "失去親人"
+      ],
+      "skippable_heavy": true
+    },
+    {
+      "event_id": "life_pandemic",
+      "category": "life",
+      "title": "關在家裡的那一年",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": {
+        "base_weight": 1
+      },
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "us",
+            "care"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "各自保留空間，互不打擾",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "把自己埋進工作裡",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": true,
+      "major_crossroad": false,
+      "rarity": "rare",
+      "research_reference": [
+        "pieh2020"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "life_retirement",
+      "category": "life",
+      "title": "退休",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "和伴侶一起規劃下半場",
+          "tags": [
+            "us"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "去做年輕時沒做成的事",
+          "tags": [
+            "self",
+            "explore"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "投入志工，照顧別人",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": true,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "elder1974",
+        "carstensen1999"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "partner_dies",
+      "category": "life",
+      "title": "先走的人",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "讓悲傷慢慢來，也慢慢走",
+          "tags": [
+            "disclose"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "靠著孩子、朋友與每天的小事撐下去",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "有（延遲效果或後續事件）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "major",
+      "research_reference": [
+        "bonanno2004",
+        "carr2004"
+      ],
+      "content_safety_flags": [
+        "伴侶離世"
+      ],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "culture_marriage_pressure",
+      "category": "culture",
+      "title": "「你什麼時候要結婚？」",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "笑著說：「緣分到了就會啦。」",
+          "tags": [
+            "accommodate"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "認真說：「我現在一個人過得很好。」",
+          "tags": [
+            "boundary",
+            "self"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "被激到，開始積極去認識人",
+          "tags": [
+            "explore"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 8,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "tw_moi_marriage",
+        "depaulo2006"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "culture_religion",
+      "category": "culture",
+      "title": "不同的信仰",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "願意去了解，但保留自己的選擇",
+          "tags": [
+            "boundary",
+            "explore"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "為了對方，接受這些安排",
+          "tags": [
+            "accommodate"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "問清楚對方自己真正的想法",
+          "tags": [
+            "honest",
+            "assert"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 30,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "mahoney2010"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "culture_crossnational",
+      "category": "culture",
+      "title": "另一種語言",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "開始學對方的語言",
+          "tags": [
+            "us",
+            "explore"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "約定吵架時要慢慢說，寫下來也可以",
+          "tags": [
+            "assert",
+            "repair"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "覺得這就是你們之間的距離",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 15,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "bustamante2011",
+        "tw_moi_marriage"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "culture_age_gap",
+      "category": "culture",
+      "title": "別人的眼光",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "目前伴侶",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "說：「我不在乎別人怎麼看。」",
+          "tags": [
+            "express",
+            "us"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "聊聊你們對未來的擔心：健康、退休、誰照顧誰",
+          "tags": [
+            "honest",
+            "disclose"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "開始在外面刻意保持距離",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 20,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "lehmiller2008"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "culture_generation",
+      "category": "culture",
+      "title": "下一代的愛情",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "「只要你們快樂就好。」",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "說出你這一生對愛情的體會",
+          "tags": [
+            "disclose"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "「長輩也是擔心你。」",
+          "tags": [
+            "accommodate"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 25,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "twenge2017"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "fate_reunion",
+      "category": "fate",
+      "title": "多年後的重逢",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "前任",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "走過去打招呼，約一杯咖啡",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "說出當年想說卻沒說的話",
+          "tags": [
+            "honest",
+            "disclose"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "遠遠看著，沒有上前",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 30,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "rare",
+      "research_reference": [
+        "dailey2009",
+        "elder1974"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "fate_cancelled",
+      "category": "fate",
+      "title": "臨時取消",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "回：「沒關係，你先處理，我們再約。」",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "有點失望，坦白說出來",
+          "tags": [
+            "honest"
+          ],
+          "custom_effects": false
+        },
+        {
+          "label": "一個人走進餐廳，好好吃一頓",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 15,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "joel2017"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "fate_opportunity",
+      "category": "fate",
+      "title": "一封意外的信",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "去",
+          "tags": [
+            "explore",
+            "self"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "不去",
+          "tags": [
+            "stay"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 40,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "rare",
+      "research_reference": [
+        "elder1974"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "self_single_day",
+      "category": "self",
+      "title": "一個人的星期天",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "約朋友去爬山",
+          "tags": [
+            "explore"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "一個人去看展、吃飯、散步",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "滑交友軟體滑到中午",
+          "tags": [
+            "explore"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 5,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "depaulo2006",
+        "kislev2019"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "self_therapy",
+      "category": "self",
+      "title": "和自己談談",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "預約",
+          "tags": [
+            "self",
+            "disclose"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "先寫日記，自己整理看看",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "關掉頁面，還是算了",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": false
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 20,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "mikulincer2007",
+        "fraley2000"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "self_friendship",
+      "category": "self",
+      "title": "老朋友",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": {
+        "base_weight": 0.8
+      },
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "約出來，好好吃一頓飯",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "回個貼圖，說改天約",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "說出你最近其實不太好",
+          "tags": [
+            "disclose"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 8,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "holtlunstad2010",
+        "kislev2019"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "self_dating_fatigue",
+      "category": "self",
+      "title": "交友疲乏",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "刪掉所有交友軟體，先休息",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "換個方式：參加真正有興趣的活動",
+          "tags": [
+            "explore"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "繼續，總會遇到的",
+          "tags": [
+            "accommodate"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 10,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "schwartz2004",
+        "finkel2012"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "self_solo_travel",
+      "category": "self",
+      "title": "一個人的旅行",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "乾脆隨便走，看會走到哪裡",
+          "tags": [
+            "explore"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "跟當地人聊天問路",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "有（延遲效果或後續事件）",
+      "follow_up_events": [],
+      "cooldown_turns": 15,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "sdt_ryan2000"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "meet_travel_followup",
+      "category": "fate",
+      "title": "旅途的延續",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "傳訊息給對方",
+          "tags": [
+            "explore"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "把它當成一個美麗的巧合",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "rare",
+      "research_reference": [],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "self_late_reflect",
+      "category": "self",
+      "title": "回頭看",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "不涉及特定角色",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "一張一張慢慢看",
+          "tags": [
+            "disclose"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "打電話給照片裡還在的人",
+          "tags": [
+            "invite",
+            "care"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "把照片收好，繼續過今天",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 10,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "carstensen1999",
+        "erikson1950"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "self_late_love",
+      "category": "self",
+      "title": "晚年的心動",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "「這把年紀，才更要好好談。」",
+          "tags": [
+            "express",
+            "commit"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "「那我們就當最好的伴。」",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "擔心孩子們的看法，先保持距離",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 10,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "carr2004",
+        "carstensen1999"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "self_ex_contact",
+      "category": "fate",
+      "title": "前任的訊息",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "前任",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "回覆，聊聊近況",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "不回",
+          "tags": [
+            "boundary",
+            "self"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "回一句「我很好，祝你也好」",
+          "tags": [
+            "honest"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 15,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "uncommon",
+      "research_reference": [
+        "dailey2009",
+        "spielmann2013"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "self_reconcile",
+      "category": "fate",
+      "title": "重新開始",
+      "applicable_life_stage": "不限",
+      "prerequisites": "無",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": "依情境計算（見原始碼 weight）",
+      "forced_only": false,
+      "choices": [
+        {
+          "label": "好，再試一次",
+          "tags": [
+            "commit"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "你很珍惜，但不想回頭",
+          "tags": [
+            "boundary",
+            "honest"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 10,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "uncommon",
+      "research_reference": [
+        "dailey2009"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "fate_echo",
+      "category": "fate",
+      "title": "很多年後",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "任何認識的人",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "坐下來，好好聊聊這些年",
+          "tags": [
+            "invite",
+            "disclose"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "笑著寒暄幾句，然後道別",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 6,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "rare",
+      "research_reference": [
+        "elder1974"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "meet_childhood",
+      "category": "fate",
+      "title": "巷口的冰淇淋車",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "任何認識的人",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "「你欠我一支冰淇淋。」",
+          "tags": [
+            "humor",
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "disclose"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "寒暄幾句，交換聯絡方式",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "rare",
+      "research_reference": [],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "meet_same_birthday",
+      "category": "fate",
+      "title": "同一天",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "任何認識的人",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "舉起蛋糕，說：「生日快樂，陌生人。」",
+          "tags": [
+            "humor",
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "點頭致意，享受自己的生日",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "rare",
+      "research_reference": [],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    }
+  ]
+}

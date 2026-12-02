@@ -33,7 +33,7 @@ export const LIFE_EVENTS: EventDef[] = [
     research: ['kiecolt2001', 'pinquart2003'],
     text: (c) => `${c.name}生病了，需要長期治療。${P(c)}說：「如果你累了，不用勉強。」`,
     choices: [
-      { label: '「我哪裡都不會去。」', tags: ['care', 'commit'], run: (c) => { stat(c, { energy: -15, money: -10 }); c.rel.n.security += 15; c.rel.n.trust += 10; c.rel.p.investment += 10; note(c, '你在最難的時候留下來'); flag(c, 'weatheredStorm'); return '那段日子很長。你學會了打針、看懂檢驗報告，也學會在對方睡著後，一個人在走廊哭一下。'; } },
+      { label: '「我哪裡都不會去。」', tags: ['care', 'commit'], run: (c) => { stat(c, { energy: -15, money: -10 }); c.rel.n.security += 15; c.rel.n.trust += 10; c.rel.p.investment += 10; note(c, '你在最難的時候留下來'); c.rel.notes.push('mem:stayed'); flag(c, 'weatheredStorm'); return '那段日子很長。你學會了打針、看懂檢驗報告，也學會在對方睡著後，一個人在走廊哭一下。'; } },
       { label: '照顧對方，也找人分擔，不讓自己垮掉', tags: ['care', 'boundary'], run: (c) => { stat(c, { energy: -8, money: -12 }); c.rel.n.security += 10; flag(c, 'weatheredStorm'); return '你請了看護，也請朋友輪流陪伴。你們都撐過來了。'; } },
       { label: '你發現自己沒有力氣', tags: ['honest', 'self'], run: (c) => { c.rel.n.security -= 15; c.rel.s.conflict += 10; return `你說了實話。${c.name}沒有責怪你，但你們都知道，有些東西變了。`; } },
     ],

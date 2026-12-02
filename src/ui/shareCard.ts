@@ -40,8 +40,8 @@ export function drawShareCard(canvas: HTMLCanvasElement, s: LifeSummary, rarityT
   ctx.strokeStyle = '#C8553D';
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(W / 2, 200);
-  ctx.bezierCurveTo(W / 2, 175, W / 2 + 40, 165, W / 2 + 70, 150);
+  ctx.moveTo(W / 2 - 30, 172);
+  ctx.lineTo(W / 2 + 30, 172);
   ctx.stroke();
   ctx.fillStyle = '#8f8c88';
   ctx.textAlign = 'center';
@@ -50,7 +50,7 @@ export function drawShareCard(canvas: HTMLCanvasElement, s: LifeSummary, rarityT
 
   ctx.fillStyle = '#E9E3D8';
   ctx.font = `600 66px ${serif}`;
-  let y = 270;
+  let y = 285;
   for (const ln of wrap(ctx, s.title, W - 200)) {
     ctx.fillText(ln, W / 2, y);
     y += 84;

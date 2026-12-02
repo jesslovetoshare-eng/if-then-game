@@ -9,7 +9,45 @@ const afterDate = (c: Ctx, r: ReactResult | null): void => {
   if (r?.outcome === 'warm' && c.rel.stage !== 'ambiguous' && c.rel.p.crush > 38 && c.rel.n.crush > 38) c.rel.stage = 'ambiguous';
 };
 
+const briefEnd = (c: Ctx, look: string): string => {
+  const r = c.rel;
+  const len = c.rng.int(1, 3);
+  r.datingAge = Math.max(r.metAge, Math.floor(c.p.age) - len);
+  r.stage = 'ended';
+  r.endedAge = Math.floor(c.p.age);
+  r.endedBy = c.rng.chance(0.5) ? 'npc' : 'mutual';
+  r.endReason = c.rng.pick(['慢慢走散', '想要的生活不一樣', '時機不對', '其中一個人先不愛了']);
+  r.p.crush = 25;
+  r.n.crush = 20;
+  r.peakCrush = Math.max(r.peakCrush, 60);
+  r.npcPeak = Math.max(r.npcPeak ?? 0, 55);
+  if (!r.notes.includes('counted')) {
+    r.notes.push('counted', 'brief');
+    c.p.flags.relCount = (c.p.flags.relCount ?? 0) + 1;
+  }
+  return look;
+};
+
 export const SPARK_EVENTS: EventDef[] = [
+  {
+    id: 'spark_brief_chapter',
+    category: 'spark',
+    title: '短短的一章',
+    target: 'new',
+    rarity: 'common',
+    weight: (c) => (!c.partner && c.p.age < 55 ? 0.9 : 0),
+    cooldown: 6,
+    research: ['karney1995', 'rosenfeld2019'],
+    text: (c) =>
+      `${c.rng.int(1, 3)}年的時間，像翻書一樣過去了。那段日子裡，你和${c.name}在一起過。
+
+${c.npcAge}歲的${c.name}，${c.npc.bg.occupation}。${c.npc.introducedAs}。你們${c.rng.pick(['一起養死過一盆仙人掌', '去過一次很糟的露營', '在每個週五晚上吃同一家拉麵', '吵過一次很大的架，然後笑著和好'])}。後來，你們${c.rng.pick(['在一個很普通的晚上說了再見', '沒有誰對不起誰，只是慢慢走散了', '因為一些現在想起來很小的事分開'])}。`,
+    choices: [
+      { label: '那是一段好的回憶', tags: ['care'], run: (c) => briefEnd(c, '你偶爾還會想起那家拉麵店。想起的時候，是笑著的。') },
+      { label: '還是有一點遺憾', tags: ['disclose'], run: (c) => { c.rel.notes.push('unfinished'); return briefEnd(c, '有些話，你到最後都沒有說。'); } },
+      { label: '它讓你更知道自己要什麼', tags: ['self'], run: (c) => { c.p.stats.selfWorth = Math.min(100, c.p.stats.selfWorth + 4); return briefEnd(c, '你在筆記本裡寫下：下一次，我想要的是……'); } },
+    ],
+  },
   {
     id: 'spark_texting',
     category: 'spark',
@@ -113,7 +151,7 @@ export const SPARK_EVENTS: EventDef[] = [
           return `${c.name}很溫柔地說：「謝謝你。可是我對你不是那種感覺。」那晚的路好像特別長。`;
         },
       },
-      { label: '先不說，再多相處一陣子', tags: ['delay'], run: (c, r) => { if (c.rel.n.crush > 55) force(c.st, 'npc_confesses', c.npc.id, 0.5); return O(r, '你們在路口道別，空氣裡有一點捨不得。', '你們聊著無關緊要的話，走完了那段路。', `${c.name}好像有點失望，但你不確定。`); } },
+      { label: '先不說，再多相處一陣子', tags: ['delay'], run: (c, r) => { if (c.rel.n.crush > 55 && c.p.age - (c.p.flags.lastForce_npc_confesses ?? -99) >= 5) { c.p.flags.lastForce_npc_confesses = c.p.age; force(c.st, 'npc_confesses', c.npc.id, 0.5); } return O(r, '你們在路口道別，空氣裡有一點捨不得。', '你們聊著無關緊要的話，走完了那段路。', `${c.name}好像有點失望，但你不確定。`); } },
       { label: '開玩笑帶過，保持朋友的安全距離', tags: ['distance'], run: (c) => { c.rel.stage = 'friend'; return '你說了個笑話，你們都笑了。那句話，你吞了回去。'; } },
     ],
   },
@@ -138,8 +176,8 @@ export const SPARK_EVENTS: EventDef[] = [
       ][c.st.turn % 4],
     choices: [
       { label: '說好', tags: ['accept'], run: (c) => { setStage(c, 'dating'); stat(c, { mood: 10 }); note(c, '對方先告白，你答應了'); return `${c.name}整個人鬆了下來，笑得像個孩子。`; } },
-      { label: '誠實說自己還不確定，需要時間', tags: ['honest', 'delay'], run: (c, r) => { c.rel.stage = 'ambiguous'; return O(r, `${c.name}點點頭：「好，我等你，但不會等太久喔。」`, `${c.name}說「好」，但眼神暗了一點。`, `${c.name}說：「那我懂了。」之後就很少主動找你。`); } },
-      { label: '溫柔地拒絕', tags: ['decline'], run: (c) => { c.rel.stage = 'friend'; c.rel.n.crush -= 15; note(c, '你拒絕了對方'); return `${c.name}說沒關係，還好有說出來。你知道這段關係不會再跟以前一樣了。`; } },
+      { label: '誠實說自己還不確定，需要時間', tags: ['honest', 'delay'], run: (c, r) => { c.rel.stage = 'ambiguous'; c.rel.notes.push('mem:waited'); return O(r, `${c.name}點點頭：「好，我等你，但不會等太久喔。」`, `${c.name}說「好」，但眼神暗了一點。`, `${c.name}說：「那我懂了。」之後就很少主動找你。`); } },
+      { label: '溫柔地拒絕', tags: ['decline'], run: (c) => { c.rel.stage = 'friend'; c.rel.n.crush -= 15; c.rel.notes.push('mem:rejected'); note(c, '你拒絕了對方'); return `${c.name}說沒關係，還好有說出來。你知道這段關係不會再跟以前一樣了。`; } },
     ],
   },
   {

@@ -76,6 +76,7 @@ let determinismChecked = 0;
 let rewindFail = 0;
 let rewindChecked = 0;
 let crashes = 0;
+let lastNpc: import('../src/engine/types').Npc | undefined;
 
 const t0 = Date.now();
 for (let i = 0; i < N; i++) {
@@ -87,7 +88,8 @@ for (let i = 0; i < N; i++) {
       : { mode: 'random' };
   let st: WorldState;
   try {
-    st = newGame({ setup, seeds: { player: 11 + i * 3, cast: 22 + i * 5, fate: 33 + i * 7 } });
+    const keep = i % 20 === 5 && lastNpc ? lastNpc : undefined;
+    st = newGame({ setup, seeds: { player: 11 + i * 3, cast: 22 + i * 5, fate: 33 + i * 7 }, keepNpc: keep });
     let guard = 0;
     let prevAge = st.player.age;
     let lastEvent = '';
@@ -117,7 +119,7 @@ for (let i = 0; i < N; i++) {
       const k = strat.pick(st, rng);
       const tags = sc.choices[k].tags;
       for (const t of tags) choiceTags[t] = (choiceTags[t] ?? 0) + 1;
-      chosenKeys.push(`${sc.eventId}#${k}`);
+      chosenKeys.push(`${sc.eventId}#${sc.choices[k].orig}`);
       choose(st, k);
       checkRanges(st, sc.eventId);
       const act = Object.values(st.rels).filter((r) => ACTIVE.includes(r.stage));
@@ -131,6 +133,7 @@ for (let i = 0; i < N; i++) {
       if (c > 6 && d.category !== 'meet') addIssue('overRepeat', `${id} x${c} in one life`);
     }
     const sum = summarize(st);
+    lastNpc = st.npcs.find((n) => st.rels[n.id]?.datingAge !== undefined) ?? lastNpc;
     for (const key of chosenKeys) {
       const o = (choiceOutcome[key] ??= { n: 0, mood: 0, sat: 0 });
       o.n++;

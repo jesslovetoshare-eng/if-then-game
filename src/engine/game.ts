@@ -3,8 +3,10 @@
 
 import { Rng, clamp, randomSeed } from './rng';
 import { genBackground, genNpc, genPrefs, genTraits, genValues, sampleDeathAge, pron } from './character';
+import { clamp as clampV } from './rng';
 import { ACTIVE, BUDDING, newRel, npcAge, react, noteTags, tickRel } from './relationship';
 import { endRel, force, later } from './actions';
+import { povShort } from './pov';
 import type { Ctx, EventDef } from './eventTypes';
 import type { Gender, Npc, Player, PlayerSetup, Rel, Scene, WorldState } from './types';
 import { EVENTS, EVENT_MAP } from '../data/events/index';
@@ -91,12 +93,30 @@ export function newGame(opts: NewGameOptions): WorldState {
     }
     npcs.push(n);
   }
+  // 隱藏人物：不是每個世界都有
+  const hiddenRoll = cr.next();
+  if (hiddenRoll < 0.22) {
+    const h = genNpc(cr, 'h_child', startAge, pickNpcGender(cr, pref), true);
+    h.special = 'childhood';
+    h.ageOffset = cr.int(-1, 1);
+    h.bg.hometown = bg.hometown;
+    h.introducedAs = '你小時候的鄰居，總是跟你一起在巷口等冰淇淋車';
+    npcs.push(h);
+  } else if (hiddenRoll < 0.36) {
+    const h = genNpc(cr, 'h_bday', startAge, pickNpcGender(cr, pref), true);
+    h.special = 'same_birthday';
+    h.ageOffset = 0;
+    h.introducedAs = '跟你同年同月同日生';
+    npcs.push(h);
+  }
+  for (const h of npcs) if (h.special) h.ageOffset = Math.max(h.ageOffset, 18 - startAge);
   if (opts.keepNpc) {
     const k: Npc = JSON.parse(JSON.stringify(opts.keepNpc));
     k.id = 'keep';
+    k.special = 'parallel';
     k.status = 'single';
     k.memories = [];
-    k.ageOffset = Math.max(-8, Math.min(8, k.ageOffset));
+    k.ageOffset = Math.max(18 - startAge, Math.max(-8, Math.min(8, k.ageOffset)));
     npcs.unshift(k);
   }
 
@@ -158,6 +178,10 @@ export function newGame(opts: NewGameOptions): WorldState {
     st.rels[npc.id] = rel;
   }
   if (opts.keepNpc) force(st, 'meet_again_parallel', 'keep', 0.25);
+  const hc = npcs.find((n) => n.special === 'childhood');
+  if (hc) force(st, 'meet_childhood', hc.id, fr.int(4, 22));
+  const hb = npcs.find((n) => n.special === 'same_birthday');
+  if (hb) force(st, 'meet_same_birthday', hb.id, fr.int(3, 30));
   saveRng(st, fr);
   st.pending = nextScene(st);
   return st;
@@ -178,6 +202,7 @@ function firstAvailable(st: WorldState, rng: Rng, romantic: boolean, any = false
     (n) =>
       !st.rels[n.id] &&
       n.romanticCandidate === romantic &&
+      !n.special &&
       n.status !== 'deceased' &&
       n.status !== 'gone' &&
       age + n.ageOffset >= 18 &&
@@ -185,9 +210,18 @@ function firstAvailable(st: WorldState, rng: Rng, romantic: boolean, any = false
       (any || Math.abs(n.ageOffset) <= 12),
   );
   if (!cands.length) return undefined;
-  // 依名單順序，但加入一點隨機
-  const idx = Math.min(cands.length - 1, Math.floor(rng.next() * Math.min(4, cands.length)));
-  return cands[idx];
+  // 社交圈的同質性：教育、城市、生活型態相近的人，比較容易出現在你的生活裡（但不是絕對）
+  const P = st.player;
+  const eduRank = { highschool: 0, vocational: 1, bachelor: 2, master: 3, doctorate: 4 } as const;
+  const window = cands.slice(0, 8);
+  return rng.weighted(window, (n) => {
+    let w = 1;
+    w *= 1.4 - Math.abs(eduRank[n.bg.education] - eduRank[P.bg.education]) * 0.18;
+    if (n.bg.city === P.bg.city) w *= 1.4;
+    if (n.values.social === P.values.social) w *= 1.2;
+    w *= Math.max(0.3, 1.2 - Math.abs(n.ageOffset) * 0.06);
+    return Math.max(0.05, w);
+  });
 }
 
 /** 名單用完時，世界持續生成新的人 */
@@ -277,7 +311,7 @@ function resolveTargets(st: WorldState, rng: Rng, def: EventDef): Ctx[] {
     case 'interest':
       for (const r of Object.values(st.rels)) {
         const n = npcById(r.npcId);
-        if (BUDDING.includes(r.stage) && present(n)) out.push(makeCtx(st, rng, n, r));
+        if (BUDDING.includes(r.stage) && present(n) && st.player.age + n.ageOffset >= 18) out.push(makeCtx(st, rng, n, r));
       }
       break;
     case 'partner':
@@ -361,6 +395,11 @@ function pickNext(st: WorldState, rng: Rng): { def: EventDef; c: Ctx } | null {
       const n = st.npcs.find((x) => x.id === d.npcId);
       if (!n) continue;
       if (n.status === 'deceased' && def.id !== 'partner_dies') continue;
+      if (st.player.age + n.ageOffset < 18) {
+        d.atAge = st.player.age + 1; // 等對方成年
+        st.delayed.push(d);
+        continue;
+      }
       let r = st.rels[n.id];
       if (!r) {
         r = newRel(st, rng, n, '');
@@ -452,6 +491,7 @@ export function choose(st: WorldState, index: number): ChoiceResult {
     st.rels[c.npc.id] = c.rel;
   }
   st.pendingRel = null;
+  const stageBefore = def.target !== 'none' ? c.rel.stage : undefined;
   let r = null;
   if (def.target !== 'none' && ch.tags.length) r = react(st, rng, c.npc, c.rel, ch.tags);
   else noteTags(st, ch.tags);
@@ -462,6 +502,24 @@ export function choose(st: WorldState, index: number): ChoiceResult {
     result = def.target === 'none' ? '日子繼續往前走。' : rng.pick(lines).split('{n}').join(c.name).split('{t}').join(c.ta);
   }
   const label = typeof ch.label === 'function' ? ch.label(c) : ch.label;
+  // 話語的蝴蝶效應：角色用自己的濾鏡解讀你的話
+  if (r?.lens && def.target !== 'none' && c.rel.stage !== 'ended' && rng.chance(0.7)) {
+    const line = (r.lens === 'like' ? c.npc.lens.likeLine : c.npc.lens.dislikeLine).split('{n}').join(c.name).split('{t}').join(c.ta);
+    result += `\n\n〔${line}〕`;
+  }
+  // 關係在這一刻結束：揭曉一句對方的心事
+  if (def.target !== 'none' && c.rel.stage === 'ended' && stageBefore !== 'ended' && c.rel.endedBy !== 'death') {
+    const pv = povShort(st, c.npc, c.rel);
+    if (pv) result += `\n\n〔${pv}〕`;
+  }
+  // 命運伏筆：早期看似無關緊要的相遇，可能在很多年後回來
+  if (def.category === 'meet' && def.target === 'new') {
+    c.npc.memories.push(`first:${label}`);
+    if ((st.player.flags.echoPlanted ?? 0) < 2 && rng.chance(0.15)) {
+      st.player.flags.echoPlanted = (st.player.flags.echoPlanted ?? 0) + 1;
+      later(st, st.player.age + rng.int(6, 24), 'force', c.npc.id, 'fate_echo');
+    }
+  }
   st.log.push({
     turn: st.turn,
     age: Math.floor(st.player.age),
@@ -498,6 +556,7 @@ function normalize(st: WorldState) {
     fix(r.n as unknown as Record<string, number>);
     fix(r.s as unknown as Record<string, number>);
     r.suppressed = Math.max(0, r.suppressed);
+    r.npcPeak = clampV(Math.max(r.npcPeak ?? 0, r.n.crush));
   }
 }
 
@@ -512,7 +571,7 @@ function forceOnce(st: WorldState, rel: Rel, id: string, npcId: string, years: n
   if (rel.notes.filter((n) => n.startsWith(`f:${id}:`)).length >= maxTimes) return false;
   // 全域節流：同一種角色主動事件，世界中兩年內最多一次
   const gk = `lastForce_${id}`;
-  if (st.player.age - (st.player.flags[gk] ?? -99) < 2) return false;
+  if (st.player.age - (st.player.flags[gk] ?? -99) < (id === 'npc_confesses' ? 5 : 2)) return false;
   st.player.flags[gk] = st.player.age;
   rel.notes.push(`f:${id}:${st.player.age}`);
   force(st, id, npcId, inYears);
@@ -525,10 +584,10 @@ function pacing(st: WorldState, rng: Rng): number {
   const rels = Object.values(st.rels);
   const hot = rels.some((r) => (BUDDING.includes(r.stage) && r.p.crush + r.n.crush > 100) || (r.stage === 'dating' && age - (r.datingAge ?? age) < 1));
   if (st.delayed.some((d) => d.kind === 'force' && d.atAge <= age + 0.25)) return 0.25;
-  if (hot) return rng.pick([0.25, 0.5, 0.5]);
-  if (age < 40) return rng.pick([0.75, 1, 1.25]);
-  if (age < 60) return rng.pick([1, 1.25, 1.75]);
-  return rng.pick([1.5, 2, 2.5, 3]);
+  if (hot) return rng.pick([0.5, 0.75, 1]);
+  if (age < 40) return rng.pick([1.5, 2, 2.5]);
+  if (age < 60) return rng.pick([2, 3, 4]);
+  return rng.pick([3, 4, 5]);
 }
 
 function advanceTime(st: WorldState, rng: Rng, years: number) {
@@ -569,6 +628,7 @@ function tick(st: WorldState, rng: Rng, dt: number) {
   for (const r of Object.values(st.rels)) {
     const n = st.npcs.find((x) => x.id === r.npcId)!;
     tickRel(st, rng, n, r, dt);
+    r.npcPeak = Math.max(r.npcPeak ?? 0, r.n.crush);
   }
 
   // 角色自主行為（每年一次）
@@ -676,7 +736,7 @@ function npcAutonomy(st: WorldState, rng: Rng) {
       if (rel.stage === 'dating' && years > 0.6 && nf.commitment > 45 && rng.chance(0.35) && forceOnce(st, rel, 'define_relationship', n.id, 2)) {
         continue;
       }
-      if ((rel.stage === 'committed' || rel.stage === 'cohabiting') && years > 2 && nf.commitment > 60 && n.values.marriageView !== 'against' && rng.chance(n.values.marriageView === 'want' ? 0.35 : 0.12) && forceOnce(st, rel, 'npc_proposes', n.id, 4)) {
+      if ((rel.stage === 'committed' || rel.stage === 'cohabiting') && years > 2 && nf.commitment > 60 && n.values.marriageView !== 'against' && rng.chance(n.values.marriageView === 'want' ? 0.5 : 0.2) && forceOnce(st, rel, 'npc_proposes', n.id, 4)) {
         continue;
       }
       continue;
@@ -690,7 +750,10 @@ function npcAutonomy(st: WorldState, rng: Rng) {
       }
       if (n.status === 'single' && rng.chance(0.14)) {
         n.status = 'taken';
-        if (rel.p.crush > 45) force(st, 'interest_taken', n.id, 0.25);
+        if (rel.p.crush > 45 && st.player.age - (st.player.flags.lastTakenNews ?? -99) > 5) {
+          st.player.flags.lastTakenNews = st.player.age;
+          force(st, 'interest_taken', n.id, 0.25);
+        }
         continue;
       }
     }

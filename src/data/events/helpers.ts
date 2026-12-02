@@ -8,9 +8,7 @@ export const O = (r: ReactResult | null, warm: string, mixed: string, cold: stri
 
 export const who = (c: Ctx) => {
   const n = c.npc;
-  const hist = n.bg.maritalHistory === 'divorced' ? '，離過一次婚' : n.bg.maritalHistory === 'widowed' ? '，曾經失去過伴侶' : '';
-  const kids = n.bg.hasKids ? '，有孩子' : '';
-  return `${c.npcAge} 歲的${n.name}，${n.bg.occupation}${hist}${kids}。${n.introducedAs}。`;
+  return `${c.npcAge} 歲的${n.name}，${n.bg.occupation}。${n.introducedAs}。`;
 };
 
 export const takenHint = (c: Ctx) =>

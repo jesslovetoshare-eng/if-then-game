@@ -63,3 +63,14 @@ export interface Prefs {
 }
 export const loadPrefs = (): Prefs => ({ skipHeavy: false, textSize: 'm', ...(safeGet<Prefs>(KEY_PREFS) ?? {}) });
 export const savePrefs = (p: Prefs) => safeSet(KEY_PREFS, p);
+
+const KEY_DEX = 'project001.ifthen.collection.v1';
+export const loadCollection = (): string[] => safeGet<string[]>(KEY_DEX) ?? [];
+/** 合併新解鎖項目，回傳這次「第一次」解鎖的 id */
+export function mergeCollection(ids: string[]): string[] {
+  const have = new Set(loadCollection());
+  const fresh = ids.filter((i) => !have.has(i));
+  fresh.forEach((i) => have.add(i));
+  safeSet(KEY_DEX, [...have]);
+  return fresh;
+}

@@ -102,7 +102,7 @@ export const CONFLICT_EVENTS: EventDef[] = [
     research: ['drigotas1999', 'fincham2004'],
     text: (c) => `${c.name}把手機放在桌上，螢幕亮著：「你是不是有事情沒告訴我？」${c.p.flags.affair ? '' : '那件你以為已經過去、所以一直沒說的事，原來一直都在。'}`,
     choices: [
-      { label: '全部坦白，不辯解', tags: ['honest', 'apologize'], run: (c) => { const severe = !!c.p.flags.affair; c.rel.n.trust -= severe ? 35 : 12; c.rel.s.conflict += severe ? 25 : 10; c.p.flags.affair = 0; note(c, severe ? '你曾經背叛' : '你曾經隱瞞'); if (severe && c.npc.values.fidelityStrictness > 70) { endRel(c, 'npc', '信任破裂'); return `${c.name}聽完，安靜地收拾了行李：「謝謝你終於說實話。但我做不到。」`; } return `${c.name}哭了很久。最後說：「我需要時間決定要不要相信你。」`; } },
+      { label: '全部坦白，不辯解', tags: ['honest', 'apologize'], run: (c) => { const severe = !!c.p.flags.affair; c.rel.n.trust -= severe ? 35 : 12; c.rel.s.conflict += severe ? 25 : 10; c.p.flags.affair = 0; note(c, severe ? '你曾經背叛' : '你曾經隱瞞'); if (severe) c.rel.notes.push('mem:betrayed'); if (severe && c.npc.values.fidelityStrictness > 70) { endRel(c, 'npc', '信任破裂'); return `${c.name}聽完，安靜地收拾了行李：「謝謝你終於說實話。但我做不到。」`; } return `${c.name}哭了很久。最後說：「我需要時間決定要不要相信你。」`; } },
       { label: '否認', tags: ['conceal'], run: (c) => { c.rel.n.trust -= 18; c.rel.s.conflict += 15; c.rel.p.drain += 10; later(c.st, c.p.age + 1, 'concealRisk', c.npc.id); return `${c.name}看著你，沒有再問。你知道${P(c)}不相信。`; } },
       { label: '反問：「你為什麼要看我手機？」', tags: ['criticize'], run: (c) => { c.rel.n.trust -= 20; c.rel.s.conflict += 20; return '那天晚上的爭吵，鄰居都聽到了。'; } },
     ],

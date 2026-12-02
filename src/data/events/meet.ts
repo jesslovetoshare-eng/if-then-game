@@ -44,13 +44,45 @@ const M = (
   title,
   target: 'new',
   rarity: 'common',
-  weight: 1,
   cooldown: 4,
   research: ['rosenfeld2019', 'joel2017'],
   text: (c) => `${text(c)}\n\n${who(c)}${takenHint(c) ? '\n' + takenHint(c) : ''}`,
   choices,
   ...extra,
+  weight: (c) => {
+    const base = extra.weight === undefined ? 1 : typeof extra.weight === 'function' ? extra.weight(c) : extra.weight;
+    return base * lifestyle(c, id);
+  },
 });
+
+/** 雙向的社交世界：你怎麼生活，決定你會在哪裡遇見誰 */
+function lifestyle(c: Ctx, id: string): number {
+  const t = c.p.traits;
+  const v = c.p.values;
+  const soc = v.social === 'social' ? 1.5 : v.social === 'homebody' ? 0.6 : 1;
+  switch (id) {
+    case 'meet_party':
+    case 'meet_wedding':
+      return soc * (0.6 + t.extraversion / 100);
+    case 'meet_app':
+      return (c.p.age < 45 ? 1.2 : 0.6) * (1.3 - t.extraversion / 200);
+    case 'meet_work':
+      return 0.6 + c.p.stats.career / 100;
+    case 'meet_class':
+    case 'meet_club':
+    case 'meet_online':
+      return 0.5 + t.openness / 90;
+    case 'meet_travel':
+    case 'meet_flight':
+      return (0.4 + t.openness / 120) * (0.6 + c.p.stats.money / 120) * (v.futurePlan !== 'settle' ? 1.3 : 0.8);
+    case 'meet_intro':
+      return 0.4 + v.familyCloseness / 90;
+    case 'meet_neighbor':
+      return v.social === 'homebody' ? 1.4 : 1;
+    default:
+      return 1;
+  }
+}
 
 export const MEET_EVENTS: EventDef[] = [
   M(

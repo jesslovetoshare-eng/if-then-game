@@ -195,7 +195,7 @@ export const DAILY_EVENTS: EventDef[] = [
     major: true,
     weight: (c) => (c.p.age < 50 && c.p.stats.career > 45 ? 0.6 : 0),
     cooldown: 40,
-    research: ['ambition_cooper', 'jiang2013'],
+    research: ['jiang2013', 'elder1974'],
     text: (c) => `公司要派你去新加坡兩年，升一級，薪水多四成。${c.partner ? `${c.partner.npc.name}在這裡有${c.partner.npc.bg.occupation}的工作，走不開。` : '你在這裡的生活，好像也沒有什麼非留下不可的理由。'}`,
     choices: [
       { label: '去', tags: ['self'], run: (c) => { stat(c, { career: 20, money: 15, social: -10 }); flag(c, 'abroad'); if (c.partner) { const r = c.partner.rel; r.s.pressure += 20; r.s.lifeCompat -= 15; r.n.security -= 8; return `你去了。你和${c.partner.npc.name}開始了每天視訊的日子，時差一小時，卻好像越來越遠。`; } return '你一個人搬去了一座陌生的城市。很孤單，也很自由。'; } },
