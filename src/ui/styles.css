@@ -189,3 +189,14 @@ input[type='text'] { width: 100%; padding: 12px; border-radius: 8px; border: 1px
 .endwrap { margin-top: -60px; position: relative; z-index: 1; }
 .endwrap .ending-hero { padding-top: 0; }
 .endwrap .ending-hero h1 { text-shadow: 0 2px 24px rgba(0,0,0,.7); }
+
+/* ── v0.4 分層文字 ── */
+.narr { white-space: normal; }
+.narr p, .result p { margin: 0 0 2px; }
+.narr .gap, .result .gap { height: 14px; }
+.narr .say, .result .say { color: #f3ece0; padding-left: 12px; border-left: 2px solid rgba(200,85,61,.55); margin: 6px 0; }
+.narr .inner, .result .inner { color: var(--mist); font-size: .95em; margin-top: 10px; letter-spacing: .02em; }
+.narr .inner::before, .result .inner::before { content: '— '; opacity: .6; }
+.result .aside { color: #b9c3d8; font-size: .93em; margin-top: 8px; }
+.result { white-space: normal; }
+.person .known { font-size: 13px; color: #e0b8a8; font-family: var(--serif); line-height: 1.7; margin-top: 4px; }

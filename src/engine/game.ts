@@ -5,7 +5,7 @@ import { Rng, clamp, randomSeed } from './rng';
 import { genBackground, genName, genNpc, genPrefs, genTraits, genValues, sampleDeathAge, pron } from './character';
 import { clamp as clampV } from './rng';
 import { ACTIVE, BUDDING, newRel, npcAge, react, noteTags, tickRel } from './relationship';
-import { endRel, force, later } from './actions';
+import { endArc, endRel, force, later, startArc } from './actions';
 import { povShort } from './pov';
 import { mirrorEcho } from './mirror';
 import type { Ctx, EventDef } from './eventTypes';
@@ -422,7 +422,10 @@ function pickNext(st: WorldState, rng: Rng): { def: EventDef; c: Ctx } | null {
       }
       c = makeCtx(st, rng, n, r);
     } else c = makeCtx(st, rng);
-    if (def.when && !def.when(c)) continue;
+    if (def.when && !def.when(c)) {
+      if (def.id.startsWith('arc_') && st.arc?.npcId === d.npcId) endArc(st);
+      continue;
+    }
     return { def, c };
   }
   // 2. 加權隨機
@@ -520,6 +523,11 @@ export function choose(st: WorldState, index: number): ChoiceResult {
   if (def.target !== 'none' && ch.tags.length) r = react(st, rng, c.npc, c.rel, ch.tags);
   else noteTags(st, ch.tags);
   let result = ch.run ? ch.run(c, r) : undefined;
+  // 故事線：心動了，就把鏡頭留在這個人身上一陣子
+  if (!st.arc && def.target !== 'none' && r && r.outcome !== 'cold' && !def.id.startsWith('arc_')) {
+    const sum = c.rel.p.crush + c.rel.n.crush;
+    if ((c.rel.stage === 'ambiguous' || c.rel.stage === 'met') && sum >= 85) startArc(c, 0.04);
+  }
   if (!result) {
     const outcome = r?.outcome ?? 'mixed';
     const lines = DEFAULT_LINES[outcome];
@@ -556,6 +564,7 @@ export function choose(st: WorldState, index: number): ChoiceResult {
     major: def.major,
     category: def.category,
     tags: ch.tags,
+    at: st.player.age,
   });
   // 鏡子：同樣的處境、同樣的反應，第三次時輕聲映照
   const echo = mirrorEcho(st);
@@ -609,6 +618,10 @@ function forceOnce(st: WorldState, rel: Rel, id: string, npcId: string, years: n
 /** 敘事節奏：熱戀期以週月計，平淡期以年計 */
 function pacing(st: WorldState, rng: Rng): number {
   const age = st.player.age;
+  if (st.arc) {
+    const dues = st.delayed.filter((d) => d.kind === 'force' && d.npcId === st.arc!.npcId).map((d) => d.atAge);
+    if (dues.length) return Math.max(0.02, Math.ceil((Math.min(...dues) - age) * 100 + 1e-6) / 100);
+  }
   const rels = Object.values(st.rels);
   const hot = rels.some((r) => (BUDDING.includes(r.stage) && r.p.crush + r.n.crush > 100) || (r.stage === 'dating' && age - (r.datingAge ?? age) < 1));
   if (st.delayed.some((d) => d.kind === 'force' && d.atAge <= age + 0.25)) return 0.25;
@@ -620,6 +633,10 @@ function pacing(st: WorldState, rng: Rng): number {
 }
 
 function advanceTime(st: WorldState, rng: Rng, years: number) {
+  if (years < 0.25) {
+    tick(st, rng, Math.max(0.01, Math.ceil(years * 100 - 1e-6) / 100));
+    return;
+  }
   const steps = Math.max(1, Math.round(years / 0.25));
   for (let i = 0; i < steps; i++) {
     tick(st, rng, 0.25);
@@ -735,6 +752,7 @@ function npcAutonomy(st: WorldState, rng: Rng) {
       }
       continue;
     }
+    if (st.arc?.npcId === n.id) continue; // 故事線進行中：由故事本身決定走向
     if (rel && ACTIVE.includes(rel.stage)) {
       if (pending.has(n.id)) continue;
       const nf = rel.n;

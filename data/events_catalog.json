@@ -1,5 +1,5 @@
 {
-  "count": 110,
+  "count": 121,
   "events": [
     {
       "event_id": "meet_party",
@@ -4951,7 +4951,7 @@
         }
       ],
       "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
-      "delayed_effects": "有（延遲效果或後續事件）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
       "follow_up_events": [],
       "cooldown_turns": 99,
       "once": true,
@@ -4999,7 +4999,7 @@
         }
       ],
       "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
-      "delayed_effects": "有（延遲效果或後續事件）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
       "follow_up_events": [],
       "cooldown_turns": 99,
       "once": true,
@@ -5047,7 +5047,7 @@
         }
       ],
       "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
-      "delayed_effects": "有（延遲效果或後續事件）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
       "follow_up_events": [],
       "cooldown_turns": 99,
       "once": true,
@@ -5095,7 +5095,7 @@
         }
       ],
       "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
-      "delayed_effects": "有（延遲效果或後續事件）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
       "follow_up_events": [],
       "cooldown_turns": 99,
       "once": true,
@@ -5143,7 +5143,7 @@
         }
       ],
       "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
-      "delayed_effects": "有（延遲效果或後續事件）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
       "follow_up_events": [],
       "cooldown_turns": 99,
       "once": true,
@@ -5191,7 +5191,7 @@
         }
       ],
       "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
-      "delayed_effects": "有（延遲效果或後續事件）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
       "follow_up_events": [],
       "cooldown_turns": 99,
       "once": true,
@@ -5200,6 +5200,539 @@
       "research_reference": [
         "rosenfeld2019",
         "joel2017"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "arc_again",
+      "category": "spark",
+      "title": "第二則訊息",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "joel2017",
+        "gottman1999"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "arc_night",
+      "category": "spark",
+      "title": "凌晨一點零七分",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "disclose"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "express"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "joel2017",
+        "gottman1999"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "arc_world",
+      "category": "spark",
+      "title": "你不知道的角落",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "express"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "joel2017",
+        "gottman1999"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "arc_wound",
+      "category": "spark",
+      "title": "沒說完的那件事",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "care"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "disclose"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "joel2017",
+        "gottman1999"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "arc_almost",
+      "category": "spark",
+      "title": "雨傘底下",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "express",
+            "commit"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "delay"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "common",
+      "research_reference": [
+        "joel2017",
+        "gottman1999"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "arc_misread",
+      "category": "conflict",
+      "title": "「沒關係」",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "repair",
+            "apologize"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "honest"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "stonewall"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "joel2017",
+        "gottman1999"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "arc_friends",
+      "category": "daily",
+      "title": "熱炒店",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "commit"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "humor"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "honest"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "joel2017",
+        "gottman1999"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "arc_promise",
+      "category": "daily",
+      "title": "星期天下午",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "us"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "invite"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "joel2017",
+        "gottman1999"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "arc_test",
+      "category": "conflict",
+      "title": "考驗",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "assert",
+            "disclose"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "accommodate"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "joel2017",
+        "gottman1999"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "arc_fork",
+      "category": "family",
+      "title": "一把鑰匙",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "commit",
+            "stay"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "delay"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "end",
+            "honest"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": true,
+      "rarity": "common",
+      "research_reference": [
+        "joel2017",
+        "gottman1999"
+      ],
+      "content_safety_flags": [],
+      "skippable_heavy": false
+    },
+    {
+      "event_id": "arc_fade",
+      "category": "spark",
+      "title": "慢慢變少的訊息",
+      "applicable_life_stage": "不限",
+      "prerequisites": "動態條件（見原始碼 when）",
+      "character_conditions": "曖昧／朋友階段的對象",
+      "trigger_probability": {
+        "base_weight": 0
+      },
+      "forced_only": true,
+      "choices": [
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "express"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "distance"
+          ],
+          "custom_effects": true
+        },
+        {
+          "label": "（依情境生成）",
+          "tags": [
+            "self"
+          ],
+          "custom_effects": true
+        }
+      ],
+      "immediate_effects": "依選項標籤 × 角色解讀濾鏡 × 關係階段計算（engine/relationship.ts）",
+      "delayed_effects": "透過累積參數（壓抑、衝突、投入）",
+      "follow_up_events": [],
+      "cooldown_turns": 0,
+      "once": false,
+      "major_crossroad": false,
+      "rarity": "common",
+      "research_reference": [
+        "joel2017",
+        "gottman1999"
       ],
       "content_safety_flags": [],
       "skippable_heavy": false

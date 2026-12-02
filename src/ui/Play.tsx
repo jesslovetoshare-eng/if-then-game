@@ -3,6 +3,7 @@ import type { ChoiceResult } from '../engine/game';
 import { CATEGORY_LABEL, type Category } from '../engine/eventTypes';
 import { ACTIVE, STAGE_LABEL, npcClue } from '../engine/relationship';
 import { EDU_LABEL } from '../engine/character';
+import { knownAbout } from '../engine/kit';
 import type { WorldState } from '../engine/types';
 import { loadMirror, type Prefs } from './storage';
 import type { Scene } from '../engine/types';
@@ -10,6 +11,35 @@ import { Avatar, SceneArt } from './SceneArt';
 
 const NUM = ['零', '一', '兩', '三', '四', '五', '六', '七', '八', '九', '十'];
 const yearsLabel = (d: number) => (d < 1 ? '' : d <= 10 ? `${NUM[d]}年後` : `${d} 年後`);
+/** 細緻的時間轉場：幾天後、兩週後、三個月後、兩年後 */
+function jumpLabel(prev: number, now: number): string {
+  const d = now - prev;
+  if (d < 0.015) return '';
+  if (d < 0.035) return '幾天後';
+  if (d < 0.07) return '兩週後';
+  if (d < 0.12) return '一個月後';
+  if (d < 0.92) {
+    const m = Math.round(d * 12);
+    return `${m <= 10 ? NUM[m] : m}個月後`;
+  }
+  return yearsLabel(Math.max(1, Math.round(d)));
+}
+/** 分層顯示：敘事、對白、內心獨白 */
+export function Prose({ text, className }: { text: string; className?: string }) {
+  const lines = text.split('\n');
+  return (
+    <div className={className}>
+      {lines.map((l, i) => {
+        if (!l.trim()) return <div className="gap" key={i} />;
+        const t = l.trim();
+        if (/^（.*）$/.test(t)) return <p className="inner" key={i}>{t.slice(1, -1)}</p>;
+        if (/^〔.*〕$/.test(t)) return <p className="aside" key={i}>{t.slice(1, -1)}</p>;
+        if (/^「/.test(t) || /^[^。，「]{1,8}：「/.test(t)) return <p className="say" key={i}>{t}</p>;
+        return <p key={i}>{t}</p>;
+      })}
+    </div>
+  );
+}
 
 type Sheet = null | 'people' | 'path' | 'menu';
 
@@ -42,9 +72,9 @@ export function Play({
 
   useEffect(() => setCwOpen(false), [sc?.eventId, st.turn]);
 
-  const [shown, setShown] = useState<{ sc: Scene; prevAge: number | null } | null>(null);
+  const [shown, setShown] = useState<{ sc: Scene; prevAge: number | null; age: number } | null>(null);
   const pick = (i: number) => {
-    if (sc) setShown({ sc, prevAge: st.log.length ? st.log[st.log.length - 1].age : null });
+    if (sc) setShown({ sc, prevAge: prevAt(), age: st.player.age });
     const r = onChoose(i);
     setRes(r);
     force((x) => x + 1);
@@ -56,10 +86,14 @@ export function Play({
   };
 
   const lastLog = st.log[st.log.length - 1];
+  function prevAt() {
+    const l = st.log[st.log.length - 1];
+    return l ? l.at ?? l.age : null;
+  }
   const head = (scene: Scene, prevAge: number | null, age: number) => {
     const n = scene.npcId ? st.npcs.find((x) => x.id === scene.npcId) : undefined;
     const rel = n ? st.rels[n.id] : undefined;
-    const jump = prevAge === null ? '故事從這裡開始' : yearsLabel(Math.floor(age) - Math.floor(prevAge));
+    const jump = prevAge === null ? '故事從這裡開始' : jumpLabel(prevAge, age);
     return (
       <>
         <SceneArt seed={`${st.seeds.fate}-${scene.eventId}-${Math.floor(age)}`} category={scene.category} eventId={scene.eventId} age={age} />
@@ -104,11 +138,11 @@ export function Play({
       <div className="wrap">
         {showing ? (
           <div className="scene" key={'r' + st.turn}>
-            {shown ? head(shown.sc, shown.prevAge, showing.age) : <h2>{showing.title}</h2>}
-            <div className="narr">{showing.text}</div>
+            {shown ? head(shown.sc, shown.prevAge, shown.age) : <h2>{showing.title}</h2>}
+            <Prose className="narr" text={showing.text} />
             <div className="result">
               <div className="you">你選擇了：{res!.choiceLabel}</div>
-              {res!.result}
+              <Prose text={res!.result} />
             </div>
             {res!.mirror && <MirrorLine m={res!.mirror} />}
             <div style={{ marginTop: 22 }}>
@@ -119,7 +153,7 @@ export function Play({
           </div>
         ) : sc ? (
           <div className="scene" key={'s' + st.turn}>
-            {head(sc, lastLog ? lastLog.age : null, st.player.age)}
+            {head(sc, prevAt(), st.player.age)}
             {sc.cw && !cwOpen ? (
               <div className="cw">
                 <b>內容提醒：</b>這段情節涉及「{sc.cw.join('、')}」。
@@ -140,7 +174,7 @@ export function Play({
               </div>
             ) : (
               <>
-                <div className="narr">{sc.text}</div>
+                <Prose className="narr" text={sc.text} />
                 <div className="choices stack">
                   {sc.choices.map((c, i) => (
                     <button key={i} className="btn" onClick={() => pick(i)}>
@@ -266,6 +300,7 @@ function PeopleSheet({ st }: { st: WorldState }) {
                   {r.endReason && <>・{r.endReason}</>}
                 </div>
                 <div className="clue">{npcClue(n, r)}</div>
+                {knownAbout(st, n).length > 0 && <div className="known">你知道的事：{knownAbout(st, n).join("・")}</div>}
                 {r.stage !== 'ended' && (
                   <div className="meta">
                     你對{n.gender === 'female' ? '她' : '他'}：{feelWord(r.p.crush, ['很心動', '有好感', '淡淡的', '沒什麼感覺'])}・{feelWord(r.p.security, ['很安心', '還算安心', '有點不安', '很不安'])}

@@ -2,7 +2,7 @@
 import type { ChoiceDef, Ctx, EventDef } from '../../engine/eventTypes';
 import type { ReactResult } from '../../engine/relationship';
 import type { Tag } from '../../engine/types';
-import { force, setStage, stat } from '../../engine/actions';
+import { setStage, startArc, stat } from '../../engine/actions';
 import { O, who } from './helpers';
 
 /** 靠近：反應好就進入曖昧，很快會有第二次見面 */
@@ -14,12 +14,12 @@ const lean = (label: string, tags: Tag[], warm: (c: Ctx) => string, mixed: (c: C
       c.rel.p.crush = Math.min(100, c.rel.p.crush + 12);
       c.rel.n.crush = Math.min(100, c.rel.n.crush + 15);
       setStage(c, 'ambiguous');
-      force(c.st, 'spark_first_date', c.npc.id, 0.25);
+      startArc(c);
     } else if (r?.outcome === 'mixed') {
       // 還有下文：很快會收到對方的訊息
       c.rel.n.crush = Math.min(100, c.rel.n.crush + 8);
       c.rel.p.crush = Math.min(100, c.rel.p.crush + 6);
-      force(c.st, 'spark_texting', c.npc.id, 0.5);
+      startArc(c, 0.06);
     }
     stat(c, { mood: r?.outcome === 'cold' ? -2 : 4 });
     return O(r, warm(c), mixed(c), cold(c));

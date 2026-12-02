@@ -271,6 +271,8 @@ export interface LogEntry {
   category: string;
   /** 這次選擇的行為標籤（用於「鏡子」） */
   tags?: Tag[];
+  /** 精確年紀（含小數），用來顯示「三天後」這類時間轉場 */
+  at?: number;
 }
 
 export interface Delayed {
@@ -302,6 +304,9 @@ export interface WorldState {
   choices: number[]; // 完整選擇紀錄（可重播）
   crossroads: { choiceIndex: number; age: number; title: string; npcName?: string; turn: number }[];
   heavySkipped: number;
+  /** 進行中的故事線：心動之後，連續好幾幕都和同一個人有關 */
+  arc?: { npcId: string; step: number; cold: number };
+  arcsDone?: number;
 }
 
 export interface SceneChoice {

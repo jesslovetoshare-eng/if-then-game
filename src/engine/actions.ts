@@ -99,3 +99,49 @@ export const isActive = (r: Rel) => ACTIVE.includes(r.stage);
 export function wantsPlayer(c: Ctx): number {
   return npcWantsPlayer(c.npc, c.rel, c.rng, c.p.age);
 }
+
+/** 故事線：開始和一個人的連續故事 */
+export const ARC_STEPS = ['arc_again', 'arc_night', 'arc_world', 'arc_wound', 'arc_almost', 'arc_misread', 'arc_friends', 'arc_promise', 'arc_test', 'arc_fork'];
+
+export function canStartArc(c: Ctx): boolean {
+  const st = c.st;
+  if (st.arc || (st.arcsDone ?? 0) >= 3) return false;
+  if (c.p.age >= 72 || c.npcAge < 18) return false;
+  if (c.rel.notes.includes('arc') || c.rel.stage === 'ended') return false;
+  if (c.npc.status !== 'single') return false;
+  if (Object.values(st.rels).some((o) => o !== c.rel && ACTIVE.includes(o.stage))) return false;
+  return true;
+}
+
+export function startArc(c: Ctx, inYears = 0.03) {
+  if (!canStartArc(c)) return false;
+  c.st.arc = { npcId: c.npc.id, step: 0, cold: 0 };
+  c.rel.notes.push('arc');
+  if (c.rel.stage === 'met') c.rel.stage = 'ambiguous';
+  force(c.st, ARC_STEPS[0], c.npc.id, inYears);
+  return true;
+}
+
+/** 故事線往下一幕；冷掉太多次就走向「慢慢變少的訊息」 */
+export function nextArc(c: Ctx, cold: boolean, gap?: number) {
+  const a = c.st.arc;
+  if (!a || a.npcId !== c.npc.id) return;
+  if (cold) a.cold++;
+  if (c.rel.stage === 'ended') return endArc(c.st);
+  a.step++;
+  if (a.cold >= (a.step > 4 ? 3 : 2) || c.rel.n.crush < 18) {
+    force(c.st, 'arc_fade', c.npc.id, gap ?? 0.15);
+    return;
+  }
+  if (a.step >= ARC_STEPS.length) return endArc(c.st);
+  const g = gap ?? (a.step <= 4 ? 0.02 + c.rng.next() * 0.05 : 0.08 + c.rng.next() * 0.15);
+  force(c.st, ARC_STEPS[a.step], c.npc.id, g);
+}
+
+export function endArc(st: WorldState) {
+  if (!st.arc) return;
+  const r = st.rels[st.arc.npcId];
+  if (r && !r.notes.includes('arcDone')) r.notes.push('arcDone');
+  st.arc = undefined;
+  st.arcsDone = (st.arcsDone ?? 0) + 1;
+}

@@ -35,7 +35,7 @@ export const SPARK_EVENTS: EventDef[] = [
     title: '短短的一章',
     target: 'new',
     rarity: 'common',
-    weight: (c) => (!c.partner && c.p.age < 55 && c.st.turn >= 4 ? 0.9 : 0),
+    weight: (c) => (!c.partner && c.p.age < 55 && c.st.turn >= 4 && !c.st.arc ? 0.25 : 0),
     cooldown: 6,
     research: ['karney1995', 'rosenfeld2019'],
     text: (c) =>

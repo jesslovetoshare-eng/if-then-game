@@ -5,10 +5,10 @@ export type Situation = 'cold' | 'say' | 'fight' | 'meOrUs' | 'first';
 export type Response = 'reach' | 'retreat' | 'yield' | 'self' | 'fire' | 'deflect';
 
 const SIT_IDS: Record<Exclude<Situation, 'first'>, string[]> = {
-  cold: ['spark_no_reply', 'spark_texting', 'conflict_cold_war', 'interest_taken', 'npc_breakup', 'npc_wants_divorce', 'spark_rejected_later', 'daily_small_bid', 'daily_anniversary'],
-  say: ['spark_confess', 'spark_define', 'spark_bad_timing', 'spark_friend_deepen', 'define_relationship', 'interest_moves_abroad', 'spark_distance', 'family_propose', 'npc_confesses', 'npc_proposes', 'fate_echo', 'meet_again_parallel', 'spark_first_date'],
-  fight: ['conflict_big_fight', 'conflict_jealousy', 'conflict_desire', 'conflict_phone', 'conflict_values_clash', 'conflict_repair_ritual', 'secret_found', 'daily_chores', 'daily_sleep', 'money_income_gap', 'family_in_laws', 'family_opposition', 'conflict_control'],
-  meOrUs: ['money_promotion_abroad', 'money_startup', 'daily_alone', 'family_children', 'family_elder_care', 'money_house', 'family_cohabit', 'work_burnout', 'player_doubt', 'conflict_temptation', 'family_remarry'],
+  cold: ['arc_fade', 'arc_wound', 'spark_no_reply', 'spark_texting', 'conflict_cold_war', 'interest_taken', 'npc_breakup', 'npc_wants_divorce', 'spark_rejected_later', 'daily_small_bid', 'daily_anniversary'],
+  say: ['arc_again', 'arc_night', 'arc_almost', 'arc_fork', 'spark_confess', 'spark_define', 'spark_bad_timing', 'spark_friend_deepen', 'define_relationship', 'interest_moves_abroad', 'spark_distance', 'family_propose', 'npc_confesses', 'npc_proposes', 'fate_echo', 'meet_again_parallel', 'spark_first_date'],
+  fight: ['arc_misread', 'arc_friends', 'conflict_big_fight', 'conflict_jealousy', 'conflict_desire', 'conflict_phone', 'conflict_values_clash', 'conflict_repair_ritual', 'secret_found', 'daily_chores', 'daily_sleep', 'money_income_gap', 'family_in_laws', 'family_opposition', 'conflict_control'],
+  meOrUs: ['arc_test', 'arc_promise', 'money_promotion_abroad', 'money_startup', 'daily_alone', 'family_children', 'family_elder_care', 'money_house', 'family_cohabit', 'work_burnout', 'player_doubt', 'conflict_temptation', 'family_remarry'],
 };
 
 export function situationOf(eventId: string, category: string): Situation | null {
