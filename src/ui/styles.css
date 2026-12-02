@@ -150,3 +150,17 @@ input[type='text'] { width: 100%; padding: 12px; border-radius: 8px; border: 1px
 .idrows b { display: block; font-family: var(--sans); font-size: 11px; color: var(--mist); letter-spacing: .2em; font-weight: 500; }
 .reveal { opacity: 0; animation: fadeUp .7s ease forwards; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; } .art .thread-draw { stroke-dashoffset: 0; } }
+
+/* ── v0.3 身份抽籤 ── */
+.slots { margin-top: 14px; display: grid; gap: 8px; }
+.slotrow { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 8px 10px; background: rgba(28,32,41,.88); border: 1px solid var(--line); border-radius: 10px; }
+.slotrow.locked { border-color: rgba(200,85,61,.7); }
+.slotrow .sl { font-size: 11px; letter-spacing: .2em; color: var(--mist); }
+.slot { font-family: var(--serif); font-size: 18px; color: var(--paper); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; }
+.slot.spin { color: #8f8c88; filter: blur(.4px); transform: translateY(1px); }
+.slot.landed { animation: land .35s ease; }
+@keyframes land { 0% { transform: translateY(-6px); opacity: .4; } 60% { transform: translateY(2px); } 100% { transform: none; opacity: 1; } }
+.idname .slot { font-size: inherit; }
+.pick { appearance: none; -webkit-appearance: none; background: var(--card); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: 13px; min-height: 32px; max-width: 70px; }
+.lock { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: 13px; color: var(--muted); cursor: pointer; min-height: 32px; white-space: nowrap; }
+.lock.on { background: var(--thread); border-color: var(--thread); color: #fff; }

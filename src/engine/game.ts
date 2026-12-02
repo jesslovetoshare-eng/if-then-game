@@ -11,6 +11,7 @@ import type { Ctx, EventDef } from './eventTypes';
 import type { Gender, Npc, Player, PlayerSetup, Rel, Scene, WorldState } from './types';
 import { EVENTS, EVENT_MAP } from '../data/events/index';
 import { DEFAULT_LINES } from '../data/lines';
+import { OCCUPATIONS } from '../data/pools';
 
 export interface Seeds {
   player: number;
@@ -40,9 +41,15 @@ export function newGame(opts: NewGameOptions): WorldState {
   const setup = opts.setup;
   const pr = new Rng(seeds.player);
   const self = setup.mode === 'self';
-  const gender: Gender = (self && setup.gender) || pr.weighted(['female', 'male', 'nonbinary'] as const, (g) => (g === 'nonbinary' ? 4 : 48))!;
-  const pref = (self && setup.pref) || (pr.chance(0.88) ? (gender === 'male' ? 'women' : gender === 'female' ? 'men' : 'any') : pr.pick(['men', 'women', 'any'] as const));
-  const startAge = (self && setup.startAge) || pr.int(20, 34);
+  const gender: Gender = setup.gender || pr.weighted(['female', 'male', 'nonbinary'] as const, (g) => (g === 'nonbinary' ? 4 : 48))!;
+  const pref = setup.pref || (pr.chance(0.88) ? (gender === 'male' ? 'women' : gender === 'female' ? 'men' : 'any') : pr.pick(['men', 'women', 'any'] as const));
+  // 開局年紀涵蓋各人生階段：青春、而立、中年、熟齡
+  const startAge =
+    setup.startAge ||
+    (() => {
+      const band = pr.weighted([[18, 25], [26, 35], [36, 50], [51, 65]] as const, (b) => ({ 18: 34, 26: 36, 36: 20, 51: 10 })[b[0]])!;
+      return pr.int(band[0], band[1]);
+    })();
   const sec = self ? setup.security : undefined;
   const traits = genTraits(pr, {
     extraversion: self ? setup.extraversion : undefined,
@@ -53,6 +60,12 @@ export function newGame(opts: NewGameOptions): WorldState {
     childWish: self ? setup.childWish : undefined,
   });
   const bg = genBackground(pr, startAge);
+  if (setup.city) bg.city = setup.city;
+  if (setup.occupation && setup.occupation !== bg.occupation) {
+    const o = OCCUPATIONS.find((x) => x.name === setup.occupation);
+    bg.occupation = setup.occupation;
+    if (o) bg.incomeTier = Math.max(o.tier[0], Math.min(o.tier[1], bg.incomeTier));
+  }
   if (setup.relStatus === 'divorced') bg.maritalHistory = 'divorced';
   const player: Player = {
     // 名字用獨立的亂數流產生，不影響既有世界代碼的重現

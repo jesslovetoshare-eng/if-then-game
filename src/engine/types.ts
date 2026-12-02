@@ -205,6 +205,9 @@ export interface PlayerSetup {
   marriageView?: MarriageView;
   childWish?: ChildWish;
   skipHeavy?: boolean;
+  /** 身份抽籤時鎖定或自選的項目（任何模式都適用） */
+  city?: string;
+  occupation?: string;
 }
 
 export interface Player {

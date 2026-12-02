@@ -8,7 +8,7 @@ import { Setup } from './Setup';
 import { Play } from './Play';
 import { Ending } from './Ending';
 import { Compare } from './Compare';
-import { Identity } from './Identity';
+import { Identity, type LockKey, type Locks } from './Identity';
 import { SceneArt } from './SceneArt';
 
 type Screen = 'title' | 'setup' | 'identity' | 'play' | 'ending' | 'compare';
@@ -22,19 +22,20 @@ export default function App() {
   const [saved, setSaved] = useState(() => loadCurrent());
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [rolls, setRolls] = useState(0);
+  const [locks, setLocks] = useState<Locks>({});
 
   useEffect(() => {
     document.body.classList.toggle('text-l', prefs.textSize === 'l');
     savePrefs(prefs);
   }, [prefs]);
 
-  const start = (setup: PlayerSetup, seeds?: Partial<WorldState['seeds']>, keep?: Npc, parent?: string) => {
+  const start = (setup: PlayerSetup, seeds?: Partial<WorldState['seeds']>, keep?: Npc, parent?: string, sameRoll = false) => {
     const s = newGame({ setup: { ...setup, skipHeavy: prefs.skipHeavy }, seeds, keepNpc: keep });
     setKeepNpc(keep);
     setParentId(parent);
     setSt(s);
     saveCurrent(s, keep, parent);
-    setRolls((x) => x + 1);
+    if (!sameRoll) setRolls((x) => x + 1);
     setScreen('identity');
     window.scrollTo(0, 0);
   };
@@ -86,7 +87,34 @@ export default function App() {
           setScreen('play');
           window.scrollTo(0, 0);
         }}
-        onReroll={keepNpc ? undefined : () => start(st.setup.mode === 'self' ? st.setup : { mode: 'random' })}
+        locks={locks}
+        onToggleLock={
+          keepNpc
+            ? undefined
+            : (k: LockKey) => {
+                const n = { ...locks };
+                if (n[k] !== undefined) delete n[k];
+                else {
+                  const P = st.player;
+                  if (k === 'startAge') n.startAge = Math.floor(P.startAge);
+                  if (k === 'gender') n.gender = P.gender;
+                  if (k === 'pref') n.pref = P.pref;
+                  if (k === 'city') n.city = P.bg.city;
+                  if (k === 'occupation') n.occupation = P.bg.occupation;
+                }
+                setLocks(n);
+              }
+        }
+        onSet={
+          keepNpc
+            ? undefined
+            : (k: LockKey, v: string | number) => {
+                const n = { ...locks, [k]: v } as Locks;
+                setLocks(n);
+                start({ ...baseSetup(st.setup), ...n }, st.seeds, undefined, undefined, true);
+              }
+        }
+        onReroll={keepNpc ? undefined : () => start({ ...baseSetup(st.setup), ...locks })}
         onCustom={keepNpc ? undefined : () => setScreen('setup')}
       />
     );
@@ -177,6 +205,7 @@ export default function App() {
             className={hasSaved ? 'btn' : 'btn primary big'}
             onClick={() => {
               setRolls(0);
+              setLocks({});
               start({ mode: 'random' });
             }}
           >
@@ -192,6 +221,12 @@ export default function App() {
       </div>
     </div>
   );
+}
+
+/** 再抽時保留的基本設定：自訂模式保留自訂項目，隨機模式從零開始 */
+function baseSetup(s: PlayerSetup): PlayerSetup {
+  if (s.mode === 'self') return s;
+  return { mode: 'random', skipHeavy: s.skipHeavy };
 }
 
 export function useOnce(fn: () => void) {

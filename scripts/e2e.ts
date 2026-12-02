@@ -63,9 +63,9 @@ async function playUntilEnd(page: Page, maxSteps = 200, shots = false) {
   await page.getByRole('button', { name: '開始', exact: true }).click();
   await page.waitForTimeout(2600);
   await page.screenshot({ path: `${OUT}/01b-identity.png`, fullPage: true });
-  await page.getByRole('button', { name: '換一個人生' }).click();
+  await page.getByRole('button', { name: /再抽一次/ }).click();
   await page.waitForTimeout(400);
-  await page.getByRole('button', { name: '想用自己的設定？' }).click();
+  await page.getByRole('button', { name: /更多設定/ }).click();
   await page.getByRole('button', { name: /成為自己/ }).click();
   await page.screenshot({ path: `${OUT}/02-setup.png`, fullPage: true });
   await page.getByRole('button', { name: '女性' }).first().click();
