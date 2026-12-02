@@ -1,3 +1,20 @@
+## v1 垂直切片（目前上線版本）
+
+《如果，那時候》改成手寫劇情導演制：4 位有自己人生的角色、31 個事件、8 種結局。
+
+- 程式：`src/v1/`（engine / cast / events / endings / ui）。舊版程式保留在 `src/engine`、`src/ui`，目前沒有被載入。
+- 品牌名稱集中在 `src/v1/brand.ts`，改一個檔就能換。
+- 隱藏維度：心動、信任、契合、消耗、投入。玩家只看得到文字線索。
+- 延遲效果：吞下去的話會累積，三次以上會在之後爆發；沒說出口的告白會在幾個月後回來。
+- 回溯與重玩：人生 = 種子 + 開局 + 選擇，所以可以回到任何岔路，也可以用同一個開頭再活一次。
+- 存檔只存種子與選擇，存在瀏覽器 localStorage，不存任何個資。
+
+驗證：
+- `npm run sim:v1`：1,000 段人生 × 4 種玩法。
+- `npm run build && npx vite preview --port 4173`，再 `npm run e2e`：用真實 Chrome 在手機與桌機尺寸各玩完整局。
+
+部署（Cloudflare Workers）：推到 `main` 會自動建置（`npm run build`，再 `npx wrangler deploy`）。
+
 # 如果，那時候｜PROJECT 001
 
 > Jess Innovation Lab 的原創愛情人生模擬遊戲 MVP。

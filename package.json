@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "sim": "tsx scripts/simulate.ts",
     "export-events": "tsx scripts/exportEvents.ts",
-    "e2e": "tsx scripts/e2e.ts"
+    "e2e": "tsx scripts/e2e_v1.ts",
+    "sim:v1": "tsx scripts/sim_v1.ts 1000"
   },
   "dependencies": {
     "react": "^18.3.1",

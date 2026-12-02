@@ -61,7 +61,7 @@ export function summaryOf(s: State): string {
   else lines.push('最後，你一個人生活。');
   const said = s.me.spoken;
   const held = s.log.filter((l) => l.kind === 'swallow').length;
-  lines.push(said >= held ? `你說出口的話（${said} 次），比留在心裡的（${held} 次）多。` : `你留在心裡的話（${held} 次），比說出口的（${said} 次）多。`);
+  lines.push(said === held ? `說出口的話和留在心裡的話，剛好一樣多（各 ${said} 次）。` : said > held ? `你說出口的話（${said} 次），比留在心裡的（${held} 次）多。` : `你留在心裡的話（${held} 次），比說出口的（${said} 次）多。`);
   return lines.join('\n');
 }
 
@@ -75,7 +75,7 @@ export function patternOf(s: State): string {
   if (sw >= 3 && sw > say) return '在關鍵的時候，你常常選擇把話吞回去。你很會讓一段關係不起風浪，只是在那段關係裡，常常找不到你自己。';
   if (say >= 4 && say >= sw * 2) return '你一次又一次把心裡的話說出口。有時候換來擁抱，有時候換來沉默。但你從來沒有假裝不在乎。';
   if (self >= 3) return '每到岔路口，你總會先問自己想要什麼。你沒有把自己弄丟，代價是，有些路你只能一個人走。';
-  if (leave >= 2) return '你不怕結束。你知道什麼時候該放手，只是每一次放手，都比你表現出來的更痛。';
+  if (leave >= 2 && !partner(s)) return '你不怕結束。你知道什麼時候該放手，只是每一次放手，都比你表現出來的更痛。';
   return '你沒有固定的樣子。每一次，你都在重新決定要成為誰。';
 }
 
