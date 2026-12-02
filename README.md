@@ -1,0 +1,93 @@
+# 如果，那時候｜PROJECT 001
+
+> Jess Innovation Lab 的原創愛情人生模擬遊戲 MVP。
+> 「如果當初遇見的是另一個人，如果那天說的是另一句話，我的人生會不會完全不同？」
+
+一款以愛情、親密關係與人生選擇為核心的網頁遊戲。你從某個年紀出發，一路活到老：遇見不同的人、做出選擇、說出（或沒說出）某句話。每個角色都有自己的個性、價值觀、記憶與「解讀別人說話的方式」，會主動靠近、拒絕、改變心意、提分手或求婚。人生結束後，你會看到這一生的形狀、對方的版本、沒有選擇的那條路，然後忍不住想再活一次。
+
+- 繁體中文、手機優先、純前端（不需登入、不需資料庫、不需付費 AI API）
+- 進度只存在玩家自己的瀏覽器（localStorage）
+- 可重現的世界代碼：同一組代碼 + 同一串選擇 = 同一段人生
+
+## 快速開始
+
+```bash
+npm install
+npm run dev          # 開發模式，開啟 http://localhost:5173
+npm run build        # 建置到 dist/（可直接部署到 Cloudflare Pages）
+npm run preview      # 本機預覽建置結果（http://localhost:4173）
+```
+
+需要 Node.js 18 以上（開發時使用 Node 22）。
+
+## 測試
+
+```bash
+npm test             # 單元測試（重播一致性、回溯、數值範圍、事件與研究引用完整性）
+npm run sim -- 1000  # 1,000 局自動模擬 → test-artifacts/sim_report.json、src/data/ending_frequency.json
+npx tsx scripts/balanceReport.ts   # 由模擬結果產生 docs/BALANCE_REPORT.md
+npm run export-events              # 匯出事件目錄 data/events_catalog.json
+# 端到端遊玩（需要 Chrome；預設路徑 /usr/bin/google-chrome）
+npm run build && npx vite preview --port 4173 &
+npm run e2e                        # → test-artifacts/e2e/ 截圖與紀錄
+```
+
+## 目前內容（第一版）
+
+| 項目 | 數量／狀態 |
+|---|---|
+| 事件模板 | 104 個（87 個可隨機觸發、17 個由角色決策或延遲效果觸發），10 個類別 |
+| 結局原型 | 17 種 |
+| 每局場景數 | 平均約 44 個（約 10–15 分鐘） |
+| 關係數值 | 雙方各 10 項主觀感受 + 5 項共享狀態（共 25 項，大多隱藏） |
+| 角色解讀濾鏡 | 8 種（同一句話，不同人聽見不同的意思） |
+| 人生圖鑑 | 54 項（相遇、罕見時刻、關係經歷、隱藏人物、人生轉折、結局） |
+| 重玩方式 | 保留自己換世界、帶著某人進入新人生、回到任一岔路、完全隨機、平行宇宙並排比較 |
+| 研究來源 | 71 筆（research_sources.json，其中 15 筆在本次開發中上網核對） |
+
+## 專案結構
+
+```
+src/
+  engine/            遊戲引擎（與 UI 完全分離，可在 Node 中執行）
+    rng.ts           可重現的隨機數（mulberry32）
+    types.ts         所有型別
+    character.ts     程序化角色生成、解讀濾鏡
+    relationship.ts  多維度關係數值、反應系統、時間流逝
+    game.ts          世界狀態、時間軸、事件挑選、角色自主行為、重播與回溯
+    actions.ts       事件可用的狀態變更工具
+    endings.ts       結局原型與人生摘要
+    pov.ts           伴侶視角（對方的版本）
+    counterfactual.ts 沒有選擇的那條路、你不知道的事
+    collection.ts    人生圖鑑
+  data/
+    events/*.ts      事件資料庫（依類別分檔）
+    pools.ts         姓名、職業、城市等素材池（原創組合）
+    lines.ts         預設反應句庫
+    ending_frequency.json  由模擬產生的遊戲內結局機率
+  ui/                React 介面（首頁、設定、遊玩、結局、平行宇宙比較）
+scripts/             模擬測試、端到端測試、報告與事件目錄匯出
+tests/               單元測試
+docs/                設計、研究、平衡、試玩、部署、擴充文件
+research_sources.json
+data/events_catalog.json
+```
+
+## 文件
+
+- [GAME_DESIGN.md](GAME_DESIGN.md)：遊戲設計（核心循環、節奏、機制、結局、重玩）
+- [CHARACTER_MODEL.md](CHARACTER_MODEL.md)：角色與關係模型
+- [RESEARCH.md](RESEARCH.md)：研究知識庫與參考作品研究
+- [docs/BALANCE_REPORT.md](docs/BALANCE_REPORT.md)：1,000 局平衡測試報告
+- [docs/PLAYTEST.md](docs/PLAYTEST.md)：端到端遊玩測試紀錄
+- [docs/DEPLOY_CLOUDFLARE.md](docs/DEPLOY_CLOUDFLARE.md)：Cloudflare Pages 部署說明
+- [docs/ROADMAP.md](docs/ROADMAP.md)：後續擴充計畫
+- [docs/SAMPLE_LIFE.md](docs/SAMPLE_LIFE.md)：一段自動遊玩的人生範例
+
+## 原則
+
+- 這是虛構的人生探索，不是心理測驗、真實未來預測、心理診斷或伴侶適配鑑定。所有數值都是遊戲參數。
+- 結婚、生育、維持關係都不是唯一的好結局；單身、分手、離婚、重新開始都可能是好的人生。
+- 忍受控制或暴力永遠不是「得到愛」的策略；相關情節有內容提醒、略過選項與求助資訊。
+- 性別、收入、年齡、婚姻經歷不作為人格優劣或擇偶偏好的輸入。
+- 本專案為獨立原創作品：不含任何任職公司的品牌、程式碼、題庫或資料；參考作品僅研究其公開的玩法，未複製其文字、美術或品牌。
