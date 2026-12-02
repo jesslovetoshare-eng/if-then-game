@@ -2,7 +2,14 @@
 
 > 本次開發**沒有**進行任何公開部署，也沒有建立任何付費服務。以下步驟由 Jess 自行決定是否執行。Cloudflare Pages 免費方案即可支援本專案（純靜態網站）。
 
-## 方式 A：連結 GitHub（建議）
+## 方式 0：Cloudflare 新版「Workers」匯入流程（目前預設畫面）
+
+儲存庫根目錄已附 `wrangler.jsonc`（靜態網站設定，指向 `dist`）。在匯入畫面填：
+- Build command：`npm run build`
+- Deploy command：`npx wrangler deploy`
+直接按 Deploy 即可，不需要其他設定。
+
+## 方式 A：連結 GitHub（舊版 Pages 流程）
 
 1. 把專案推到你自己的 GitHub 私人儲存庫。
 2. 登入 Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**，選擇該儲存庫。
